@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Supper &amp; Sips · The Take-Home Guide</title>
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070707;
+    --ink: #f3ece0;
+    --soft: #e6dfd3;
+    --muted: #a39d93;
+    --line: #2a2723;
+    --card: #121110;
+    --field: #141312;
+    --gold-dark: #8A6420;
+    --gold-mid: #C9993F;
+    --gold-light: #FDD476;
+    --gold: linear-gradient(100deg, #8A6420 0%, #C9993F 30%, #FDD476 55%, #C9993F 78%, #8A6420 100%);
+    --teal: #6D9E8F;
+    --coral: #ED8042;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font-family: 'Playfair Display', Georgia, serif;
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 12%, rgba(253, 212, 118, 0.07), transparent 70%),
+      radial-gradient(ellipse 120% 60% at 50% 0%, #161412 0%, var(--bg) 65%);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold-light); }
+  button { font: inherit; cursor: pointer; }
+  .label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .foil { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Gate */
+  .gate { flex: 1; width: 100%; max-width: 440px; margin: 0 auto; padding: 28px 28px 48px; text-align: center; }
+  .emboss {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    line-height: 0.86;
+    letter-spacing: 0.02em;
+    color: #0c0c0c;
+    text-shadow: -1px -1px 0 rgba(255,255,255,0.07), 1px 1px 0 rgba(0,0,0,0.9), 3px 5px 12px rgba(0,0,0,0.85);
+    user-select: none;
+  }
+  .gate .title { position: relative; margin-top: -46px; font-size: 40px; font-weight: 400; line-height: 1.1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+  .gate .subtitle { margin-top: 14px; font-weight: 600; letter-spacing: 0.3em; font-size: 11px; }
+  .gate p.lead { margin-top: 26px; font-size: 17px; line-height: 1.5; color: var(--soft); }
+  .gate form { margin-top: 26px; }
+  .gate input {
+    width: 100%;
+    padding: 16px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.5em;
+    text-align: center;
+    text-indent: 0.5em;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    outline: none;
+  }
+  .gate input:focus { border-color: var(--gold-dark); }
+  .btn {
+    display: inline-block;
+    padding: 16px 22px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--gold);
+    color: #14100a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    transition: filter 0.2s, transform 0.1s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+  .gate .btn { display: block; width: 100%; margin-top: 12px; padding: 18px 16px; letter-spacing: 0.3em; }
+  .error { margin-top: 14px; min-height: 1.4em; font-size: 14px; color: #e98a6a; }
+
+  /* Guide shell */
+  #guide { display: none; flex: 1; }
+  body.open #gate { display: none; }
+  body.open #guide { display: block; }
+
+  .top { text-align: center; padding: 34px 24px 6px; }
+  .top .eyebrow { color: var(--muted); }
+  .top h1 { margin: 16px auto 0; max-width: 620px; font-size: clamp(32px, 6.4vw, 52px); font-weight: 400; line-height: 1.12; }
+  .top h1 em { font-style: italic; }
+
+  nav.jump {
+    position: sticky; top: 0; z-index: 5;
+    margin-top: 28px;
+    background: rgba(7,7,7,0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.jump ul { display: flex; gap: 4px; max-width: 760px; margin: 0 auto; padding: 0 12px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  nav.jump ul::-webkit-scrollbar { display: none; }
+  nav.jump a {
+    display: block; padding: 14px 10px; white-space: nowrap;
+    font-family: 'Poppins', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent;
+  }
+  nav.jump a:hover, nav.jump a.on { color: var(--gold-light); border-bottom-color: var(--gold-mid); }
+
+  main { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  section.block { padding-top: 64px; scroll-margin-top: 56px; }
+  .num { display: flex; align-items: center; gap: 14px; color: var(--gold-light); font-weight: 600; }
+  .num::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-dark), transparent); }
+  h2 { margin-top: 14px; font-size: clamp(28px, 5vw, 36px); font-weight: 400; line-height: 1.15; }
+  h3 { margin: 40px 0 14px; font-size: 22px; font-weight: 400; font-style: italic; color: var(--gold-light); }
+  p { font-size: 17px; line-height: 1.7; color: var(--soft); }
+  p + p { margin-top: 14px; }
+  h2 + p, .num + h2 + p { margin-top: 18px; }
+  .big { font-size: 21px; line-height: 1.55; color: var(--ink); }
+  em { font-style: italic; }
+  strong { font-weight: 500; color: var(--ink); }
+  .aside { margin-top: 18px; font-size: 15px; font-style: italic; color: var(--muted); }
+
+  /* Cards */
+  .grid { display: grid; gap: 12px; margin-top: 26px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 620px) { .grid.two { grid-template-columns: 1fr; } }
+  .card { position: relative; padding: 22px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; }
+  .card.go { border-color: var(--gold-dark); }
+  .card h4 { font-size: 26px; font-weight: 400; }
+  .tag {
+    display: inline-block; margin-top: 8px; padding: 4px 9px; border-radius: 2px;
+    font-family: 'Poppins', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #14100a; background: var(--gold);
+  }
+  .tag.wait { color: var(--muted); background: none; border: 1px solid var(--line); }
+  .card dl { margin-top: 14px; }
+  .card dt { margin-top: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+  .card dd { margin-top: 4px; font-size: 15.5px; line-height: 1.55; color: var(--soft); }
+  .card p { font-size: 15.5px; line-height: 1.6; }
+  .card .btn { margin-top: 16px; width: 100%; }
+  .count { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); }
+  .card ol, .steps { margin: 12px 0 0 20px; }
+  .card ol li, .steps li { font-size: 15.5px; line-height: 1.6; color: var(--soft); padding-left: 4px; }
+  .card ol li + li, .steps li + li { margin-top: 6px; }
+  .steps li { font-size: 17px; line-height: 1.7; }
+  .steps li + li { margin-top: 14px; }
+
+  /* Copyable things */
+  .code {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 14px; padding: 12px 14px;
+    background: var(--field); border: 1px dashed var(--gold-dark); border-radius: 2px;
+  }
+  .code b { font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.22em; color: var(--gold-light); }
+  .copy {
+    flex: none; padding: 8px 12px; border: 1px solid var(--gold-dark); border-radius: 2px; background: transparent;
+    font-family: 'Poppins', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light);
+    transition: background 0.2s;
+  }
+  .copy:hover { background: rgba(253,212,118,0.08); }
+  .copy.did { color: var(--teal); border-color: var(--teal); }
+  .prompt { margin-top: 12px; padding: 18px 18px 16px; background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--gold-mid); border-radius: 3px; }
+  .prompt .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .prompt h4 { font-size: 20px; font-weight: 400; line-height: 1.25; }
+  .prompt .text { margin-top: 10px; font-family: 'Poppins', sans-serif; font-size: 14.5px; line-height: 1.65; color: var(--soft); }
+  .prompt .note { margin-top: 10px; font-size: 14.5px; font-style: italic; color: var(--muted); }
+
+  /* Agent tabs + checklist */
+  .tabs { display: flex; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
+  .tabs button {
+    padding: 10px 16px; border: 1px solid var(--line); border-radius: 2px; background: transparent;
+    font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .tabs button[aria-selected="true"] { color: #14100a; background: var(--gold); border-color: transparent; }
+  .panel { display: none; margin-top: 12px; }
+  .panel.on { display: block; }
+  .check { display: flex; gap: 14px; align-items: flex-start; padding: 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+  .check + .check { margin-top: 8px; }
+  .check input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: #C9993F; cursor: pointer; }
+  .check span { font-size: 16px; line-height: 1.6; color: var(--soft); }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--gold-dark); }
+  .path { font-family: 'Poppins', sans-serif; font-size: 13.5px; color: var(--gold-light); }
+
+  /* Context kit tiles */
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px; }
+  @media (max-width: 620px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 20px 18px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; color: inherit; transition: border-color 0.2s; }
+  .tile:hover { border-color: var(--gold-dark); }
+  .tile[aria-pressed="true"] { border-color: var(--gold-mid); box-shadow: inset 0 0 0 1px var(--gold-dark); }
+  .tile b { display: block; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--ink); }
+  .tile small { display: block; margin-top: 6px; font-family: 'Playfair Display', serif; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .never { margin-top: 26px; padding: 20px 20px; border: 1px solid #5a2a1c; border-left: 3px solid var(--coral); border-radius: 3px; background: #140d0a; }
+  .never .label { color: var(--coral); }
+  .never p { margin-top: 10px; font-size: 16px; }
+  mark { background: none; color: var(--gold-light); font-weight: 600; }
+
+
+  /* Card that turns over */
+  .flip .front, .flip .back { animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .flip .front, .flip .back { animation: none; } }
+  .turn {
+    display: block; width: 100%; margin-top: 18px; padding: 12px 10px; border: 1px solid var(--gold-dark); border-radius: 2px; background: transparent;
+    font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light);
+    transition: background 0.2s;
+  }
+  .turn:hover { background: rgba(253,212,118,0.08); }
+  .back .turn { border-color: var(--line); color: var(--muted); }
+  .back h4 { margin: 4px 0 8px; }
+  .count.quiet { color: var(--muted); }
+  .pre { white-space: pre-line; }
+  p.script { margin-top: 6px; font-family: 'Pinyon Script', cursive; font-size: 44px; line-height: 1.2; }
+  .photos .card h4 { font-size: 22px; margin: 4px 0 6px; }
+  details.acc .body .text.long { max-height: 420px; overflow: auto; }
+
+  /* Kit cards */
+  .tile ul { margin: 12px 0 0 18px; }
+  .tile li { font-family: 'Playfair Display', serif; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+  .tile li + li { margin-top: 3px; }
+  .tile .row { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
+  .tile .row .copy { flex: 1; }
+  .tile .see { flex: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-family: 'Poppins', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .tile.on { border-color: var(--gold-mid); box-shadow: inset 0 0 0 1px var(--gold-dark); }
+  .tile.on .see { color: var(--gold-light); border-color: var(--gold-dark); }
+
+  /* Accordion prompts */
+  details.acc { margin-top: 8px; background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--gold-mid); border-radius: 3px; }
+  details.acc[open] { border-color: var(--gold-dark); border-left-color: var(--gold-light); }
+  details.acc summary { display: flex; align-items: center; gap: 14px; padding: 16px 16px; cursor: pointer; list-style: none; }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc .n { flex: none; width: 26px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold-light); }
+  details.acc .t { flex: 1; min-width: 0; }
+  details.acc .t b { display: block; font-size: 19px; font-weight: 400; line-height: 1.3; color: var(--ink); }
+  details.acc .t small { display: block; margin-top: 5px; font-family: 'Poppins', sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  details.acc .chev { flex: none; width: 10px; height: 10px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; margin: 0 4px 4px; }
+  details.acc[open] .chev { transform: rotate(-135deg); margin-bottom: -4px; }
+  details.acc .body { padding: 0 16px 18px 56px; }
+  @media (max-width: 620px) { details.acc .body { padding-left: 16px; } details.acc summary { gap: 10px; } }
+  details.acc .body .text { margin-top: 0; padding: 16px; background: var(--field); border-radius: 2px; font-family: 'Poppins', sans-serif; font-size: 14.5px; line-height: 1.65; color: var(--soft); }
+  details.acc .why { margin-top: 12px; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+  details.acc .why b { font-family: 'Poppins', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-right: 8px; }
+
+  .hair { height: 1px; margin: 34px 0 0; background: linear-gradient(90deg, transparent, var(--gold-dark) 30%, var(--gold-dark) 70%, transparent); }
+
+  footer { text-align: center; }
+  footer .label { display: block; padding: 0 16px 18px; color: #bdb6aa; letter-spacing: 0.4em; }
+  .stripes { display: flex; flex-direction: column; }
+  .stripes span { height: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============ GATE ============ -->
+<div class="gate" id="gate">
+  <div class="emboss" aria-hidden="true">AI</div>
+  <h1 class="title foil">Supper &amp; Sips</h1>
+  <p class="label subtitle">The take-home guide · No. 1</p>
+  <p class="lead">This page is for the ten women who were at my table. Enter the code I gave you on Thursday.</p>
+  <form id="gate-form" novalidate>
+    <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Guest code" placeholder="····">
+    <button class="btn" type="submit">Let me in</button>
+    <p class="error" id="gate-error" role="alert"></p>
+  </form>
+</div>
+
+<!-- ============ GUIDE ============ -->
+<div id="guide">
+  <header class="top">
+    <p class="label eyebrow">Supper &amp; Sips · An AI Salon · No. 1</p>
+    <h1><span class="foil">You came for dinner.</span><br><em>You&rsquo;re leaving with an assistant.</em></h1>
+  </header>
+
+  <nav class="jump" aria-label="Sections">
+    <ul>
+      <li><a href="#idea">The idea</a></li>
+      <li><a href="#pick">Pick one</a></li>
+            <li><a href="#safe">Set it up</a></li>
+      <li><a href="#kit">Context Kit</a></li>
+      <li><a href="#jobs">Prompts</a></li>
+      <li><a href="#dessert">Dessert</a></li>
+      <li><a href="#back">Tell me</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 1 -->
+    <section class="block" id="idea">
+      <p class="label num">01</p>
+      <h2>What a personal agent is</h2>
+      <p class="big">You already ask Claude questions. A personal agent is the next step up, and the difference is easy to hold onto: Claude <em>answers</em> you, and an agent goes and <em>does</em> the thing.</p>
+      <p>It books the table, chases the refund, watches for the sale, and then comes back to tell you it&rsquo;s handled.</p>
+      <p>You do not need four of these. You need one, doing one real job, by next weekend.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="block" id="pick">
+      <p class="label num">02</p>
+      <h2>Pick your one</h2>
+      <p>If you only read one line on this page, read this one: start with Instinct or Muse, because those are the two you can be using tonight. The other two are wonderful and they make you wait or pay first.</p>
+      <p>Tap a card to see how to get in. The invites are my own, I don&rsquo;t have an endless supply, and it is first come, first served. Full disclosure, because we&rsquo;re friends: a couple of them give me a little credit when you use them.</p>
+
+      <div class="grid two">
+        <div class="card go flip">
+          <div class="front">
+            <h4>Instinct</h4>
+            <span class="tag">Start tonight</span>
+            <dl>
+              <dt>Start here if</dt><dd>You&rsquo;d rather text a person than learn another app. There is no app. You text it or call it.</dd>
+              <dt>What it costs</dt><dd>Reported free while it&rsquo;s invite-only</dd>
+              <dt>The honest catch</dt><dd>It gets useful by reaching into your email, messages and payments, so go slowly on what you connect.</dd>
+            </dl>
+            <button class="turn" type="button">How to get in <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="back" hidden>
+            <p class="count">10 spots</p>
+            <h4>Get into Instinct</h4>
+            <p>Tap the button on your phone and follow the texts. That&rsquo;s the whole process.</p>
+            <a class="btn" href="https://app.instinct.com/invite?t=aiforgenx" target="_blank" rel="noopener">Claim my invite</a>
+            <button class="turn" type="button"><span aria-hidden="true">&larr;</span> Back to the basics</button>
+          </div>
+        </div>
+
+        <div class="card go flip">
+          <div class="front">
+            <h4>Muse</h4>
+            <span class="tag">Start tonight</span>
+            <dl>
+              <dt>Start here if</dt><dd>You want a proper app on your phone, and a free plan to play with.</dd>
+              <dt>What it costs</dt><dd>Free with a usage limit, then $20 or $100 a month</dd>
+              <dt>The honest catch</dt><dd>It&rsquo;s Meta, and it trains on your chats unless you switch that off (we&rsquo;ll switch it off).</dd>
+            </dl>
+            <button class="turn" type="button">How to get in <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="back" hidden>
+            <p class="count">Plenty for all of you</p>
+            <h4>Get into Muse</h4>
+            <p>There&rsquo;s no link for this one, the code <em>is</em> the invitation.</p>
+            <div class="code"><b>RTDD1E</b><button class="copy" type="button" data-copy="RTDD1E">Copy</button></div>
+            <ol>
+              <li>Join at <a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a> or in the Muse app.</li>
+              <li>Within 48 hours, enter the code.<br><span class="path">App: Settings &rsaquo; Redeem token</span><br><span class="path">Web: Settings &rsaquo; General &rsaquo; Usage &rsaquo; Redeem invite code</span></li>
+              <li>We each get a billion tokens, which sounds like Monopoly money and is in fact a lot of free use.</li>
+            </ol>
+            <button class="turn" type="button"><span aria-hidden="true">&larr;</span> Back to the basics</button>
+          </div>
+        </div>
+
+        <div class="card flip">
+          <div class="front">
+            <h4>Dots</h4>
+            <span class="tag wait">Pay first</span>
+            <dl>
+              <dt>Start here if</dt><dd>You already pay for ChatGPT Pro.</dd>
+              <dt>What it costs</dt><dd>Included with ChatGPT Pro</dd>
+              <dt>The honest catch</dt><dd>Pro plans only, and you have to set it up on a laptop, not your phone.</dd>
+            </dl>
+            <button class="turn" type="button">How to get in <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="back" hidden>
+            <p class="count quiet">No invite needed</p>
+            <h4>Get into Dots</h4>
+            <p>None needed and none available. If you already pay for ChatGPT Pro, open ChatGPT on a laptop and look for your dot in the sidebar.</p>
+            <button class="turn" type="button"><span aria-hidden="true">&larr;</span> Back to the basics</button>
+          </div>
+        </div>
+
+        <div class="card flip">
+          <div class="front">
+            <h4>Duet</h4>
+            <span class="tag wait">Waitlist</span>
+            <dl>
+              <dt>Start here if</dt><dd>You love Claude and you&rsquo;re patient.</dd>
+              <dt>What it costs</dt><dd>Included with Claude Pro ($20 a month) or Max</dd>
+              <dt>The honest catch</dt><dd>US waitlist, invitations go out in waves, no promised date.</dd>
+            </dl>
+            <button class="turn" type="button">How to get in <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="back" hidden>
+            <p class="count">3 passes &middot; first three to redeem</p>
+            <h4>Get into Duet</h4>
+            <p>Two steps. First, a free week of Claude Pro, on me. Don&rsquo;t redeem it until you have a week with some time to play.</p>
+            <a class="btn" href="https://claude.ai/referral/-NikAZ-whg?s=claude_ai" target="_blank" rel="noopener">Claim a free week</a>
+            <p style="margin-top:14px">Then <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">join the Duet waitlist</a> the same day, using the same email as your Claude account. The pass gets you Pro. It does not jump the Duet line.</p>
+            <button class="turn" type="button"><span aria-hidden="true">&larr;</span> Back to the basics</button>
+          </div>
+        </div>
+      </div>
+      <p class="aside">By the time you read this some of that will have changed, because yes, this really is moving that fast. Check the price before you pay for anything.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="block" id="safe">
+      <p class="label num">03</p>
+      <h2>Set it up safely</h2>
+      <p>Think about how you&rsquo;d treat a brand new human assistant on her first morning. You wouldn&rsquo;t hand her your house keys, your bank login and your phone and say &ldquo;go nuts.&rdquo; You&rsquo;d give her a desk, her own inbox, and one small job, and you&rsquo;d see how she did. Same plan here, in two rounds.</p>
+
+      <h3>Tonight, ten minutes</h3>
+      <p>Sign up, change three settings, hand over one small job. The three settings are different for each agent, but they all come down to the same three questions: what did it inherit, will it ask me first, and is it learning from my stuff. Tick them off as you go.</p>
+
+      <div class="tabs" role="tablist" aria-label="Agent">
+        <button role="tab" aria-selected="true" data-tab="instinct">Instinct</button>
+        <button role="tab" aria-selected="false" data-tab="muse">Muse</button>
+        <button role="tab" aria-selected="false" data-tab="dots">Dots</button>
+        <button role="tab" aria-selected="false" data-tab="duet">Duet</button>
+      </div>
+
+      <div class="panel on" data-panel="instinct">
+        <label class="check"><input type="checkbox" data-k="i1"><span>Connect one thing first, and make it your calendar, not your inbox.</span></label>
+        <label class="check"><input type="checkbox" data-k="i2"><span>Let it pay only with its own spending-limited or one-time card. Never save your real card.</span></label>
+        <label class="check"><input type="checkbox" data-k="i3"><span>Text it a standing rule on day one: &ldquo;Always ask me before you spend money or send anything.&rdquo;</span></label>
+      </div>
+      <div class="panel" data-panel="muse">
+        <label class="check"><input type="checkbox" data-k="m1"><span>Turn off training. It&rsquo;s on when you arrive.<br><span class="path">Settings &rsaquo; Data controls &rsaquo; Help improve our AI models</span></span></label>
+        <label class="check"><input type="checkbox" data-k="m2"><span>Make it ask first. Set Connectors and Web access to &ldquo;Always ask.&rdquo;<br><span class="path">Settings &rsaquo; Permissions</span></span></label>
+        <label class="check"><input type="checkbox" data-k="m3"><span>Check what connected itself. Your Facebook, Instagram and Threads can come along automatically if they share an Accounts Center.</span></label>
+      </div>
+      <div class="panel" data-panel="dots">
+        <label class="check"><input type="checkbox" data-k="d1"><span>Before you create your dot, look at the Plugins tab in ChatGPT. Anything already connected there, your dot can use too.</span></label>
+        <label class="check"><input type="checkbox" data-k="d2"><span>Add one Custom Rule, something like &ldquo;never send an email without asking me.&rdquo;</span></label>
+        <label class="check"><input type="checkbox" data-k="d3"><span>Decide about training: the &ldquo;Improve the model for everyone&rdquo; setting covers your dot&rsquo;s work too.</span></label>
+      </div>
+      <div class="panel" data-panel="duet">
+        <label class="check"><input type="checkbox" data-k="u1"><span>Join the waitlist with the same email as your Claude account, or the invitation won&rsquo;t find you.</span></label>
+        <label class="check"><input type="checkbox" data-k="u2"><span>Decide whether it gets to read your old chats.<br><span class="path">Settings &rsaquo; Memory &rsaquo; Search and reference chats</span></span></label>
+        <label class="check"><input type="checkbox" data-k="u3"><span>Tidy your connected apps in Claude first, because Duet inherits them. It already asks before it sends, pays, signs or deletes, so leave that alone.</span></label>
+      </div>
+
+      <h3>This weekend, with coffee</h3>
+      <p>This is the grown-up setup, and it&rsquo;s what I talked about Thursday. You give your agent its own little office so that it works from what you <em>send</em> it and never from the whole of your life.</p>
+      <ol class="steps">
+        <li><strong>Make the agent its own Gmail.</strong> Something like yourname.assistant@gmail.com. This is the account you connect to the agent, so your real inbox stays yours.</li>
+        <li><strong>Forward on purpose, never everything.</strong> Send it the emails you want handled (the school newsletter, the order confirmation, the invitation you need to answer), either one at a time or with a Gmail filter for specific senders. Do not auto-forward your whole inbox, because that&rsquo;s where your password resets and login codes land, and those are the keys to everything else.</li>
+        <li><strong>Give it a Drive folder of its own.</strong> One folder in the agent&rsquo;s Google account, holding your Personal Context Kit (next section). The agent reads from there and nowhere else.</li>
+      </ol>
+      <p style="margin-top:18px">Is it a little more work than tapping &ldquo;connect my Gmail&rdquo;? Yes. It also means that if you fall out of love with one agent, you pack up the office and move it to the next one in about five minutes.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="block" id="kit">
+      <p class="label num">04</p>
+      <h2>Your Personal Context Kit</h2>
+      <p>An agent is only as good as what it knows about you, and the usual way it learns is by rummaging through your accounts. I&rsquo;d rather you just <em>tell</em> it, in a handful of short files that you write once and own forever. I call it a Personal Context Kit, and these are the eight I&rsquo;d start with (in alphabetical order, because I&rsquo;m not about to guess which one matters most in your house).</p>
+
+      <div class="tiles" id="tiles"></div>
+
+      <p style="margin-top:26px">You don&rsquo;t have to write these from a blank page. Each card comes with its own interview. Copy it, paste it into Claude, and answer the questions.</p>
+      <div class="prompt" id="kit-panel">
+        <div class="head"><h4 id="kit-title">The interview</h4><button class="copy" type="button" id="kit-copy">Copy</button></div>
+        <p class="text pre" id="kit-prompt"></p>
+      </div>
+      <p style="margin-top:18px">Do one tonight, whichever sounds least like homework, and save it in your agent&rsquo;s Drive folder.</p>
+
+      <div class="never">
+        <p class="label">What never goes in the kit</p>
+        <p>Passwords, card or bank account numbers, balances, Social Security or passport numbers, alarm and gate codes, diagnoses or medical records. Personal Finances and Health &amp; Wellness are in the kit for the <em>logistics</em> (what&rsquo;s due when, who you see, what you like), never for the numbers or the chart.</p>
+        <p>My rule of thumb is the fridge test. If you wouldn&rsquo;t tape it to the refrigerator where the babysitter can read it, it doesn&rsquo;t go in the folder.</p>
+      </div>
+
+      <p style="margin-top:26px">The best part is that the kit belongs to you and not to any one company. Agents are going to come and go for the next few years (ask me how many I&rsquo;ve already broken up with), and every time you switch, your kit comes with you.</p>
+      <p>I&rsquo;m going to build the whole kit live, file by file, on my next Zoom. I&rsquo;ll text you the date. Bring one file half done and we&rsquo;ll finish it together.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="block" id="jobs">
+      <p class="label num">05</p>
+      <h2>The prompt library</h2>
+      <p>A chatbot gives you an answer. An agent takes a job off your list and keeps it off. These are written to make an agent show you what it&rsquo;s for, which is remembering, checking, following through, and coming back to you only when something needs you. Tap one to open it, copy it, fill in anything in [BRACKETS], and send it.</p>
+      <p class="aside">A few of these ask the agent to look at your email and calendar. It can only look at what you&rsquo;ve connected, so with the separate-inbox setup from section 3 it works from what you&rsquo;ve forwarded.</p>
+
+      <h3>Eight that show what an agent is for</h3>
+      <div id="lib"></div>
+
+      <h3>Five errands you&rsquo;ve been avoiding</h3>
+      <p>The ones that have been sitting on your list since roughly last spring, the ones that involve hold music, a printer, or six women and a group text.</p>
+      <div id="errands" style="margin-top:14px"></div>
+
+      <p style="margin-top:22px">Notice that every one of these leaves the final yes with you, on purpose. For the first few weeks the agent does the legwork and you make the call. You can loosen the leash once it&rsquo;s earned it.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="block" id="dessert">
+      <p class="label num">06</p>
+      <h2>Dessert</h2>
+      <p class="script foil">Le lookbook</p>
+      <p>The French do not skip dessert, and they do not leave the house looking like an accident. So after all that talk of inboxes and safety settings, a little something sweet. This has nothing to do with personal agents. It&rsquo;s just fun, and you earned it.</p>
+      <p>It&rsquo;s called The Whole-Person Edit. You hand over a few photos of yourself, and it plays color analyst, hairstylist, makeup artist and wardrobe stylist all at once, then gives you back a ten-page lookbook starring you. The goal is not a younger you or a thinner you. It&rsquo;s you, with better information and <em>un peu de flair</em>.</p>
+
+      <h3>First, four photos</h3>
+      <div class="grid two photos">
+        <div class="card"><p class="count">Photo 1</p><h4>Straight-on face</h4><p>No makeup, hair pulled back, indirect daylight, neutral clothing.</p></div>
+        <div class="card"><p class="count">Photo 2</p><h4>Three-quarter face</h4><p>Hair down and worn naturally, showing its texture and shape. A side profile is helpful too.</p></div>
+        <div class="card"><p class="count">Photo 3</p><h4>Full-body front</h4><p>Head to toe, including shoes, in ordinary clothes that show your general silhouette.</p></div>
+        <div class="card"><p class="count">Photo 4</p><h4>Full-body side</h4><p>Camera level, no wide-angle distortion, relaxed posture.</p></div>
+      </div>
+      <p class="aside">No filters, portrait blur, flash, or direct sunlight. For better color results, add a photo or two holding a cool-white and then a warm-cream fabric under your chin, in the same light.</p>
+
+      <h3>Then, the prompt</h3>
+      <p>Paste this into ChatGPT along with your photos (it needs something that can make images, and it will take a few minutes, so go pour yourself something). It&rsquo;s long on purpose. Most of the length is there to keep it honest and to keep it from turning you into someone else.</p>
+      <div id="dessert-lib" style="margin-top:14px"></div>
+      <p class="aside">A small word of caution from your friend who lives in this world: it will be very confident, and it has never seen you walk into a room. A color season from a photo is an educated guess. Take what delights you and ignore the rest.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="block" id="back">
+      <p class="label num">07</p>
+      <h2>Tell me how it went</h2>
+      <div class="grid two">
+        <div class="card">
+          <h4>The survey</h4>
+          <p style="margin-top:10px">Five questions, two minutes, and completely anonymous, so you can be honest. This was the very first salon and your answers shape the next one.</p>
+          <a class="btn" id="survey" href="#" hidden target="_blank" rel="noopener">Take the survey</a>
+          <p class="aside" id="survey-soon">I&rsquo;ll text you the link.</p>
+        </div>
+        <div class="card">
+          <h4>Your first win</h4>
+          <p style="margin-top:10px">When your agent does its first real thing for you, text me. I don&rsquo;t care if it booked a pedicure or found a cheaper flight, I want to hear about it, and if it does something ridiculous I want to hear about that even more.</p>
+        </div>
+      </div>
+      <div class="hair"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span class="label">AI for GenX</span>
+  <div class="stripes" aria-hidden="true">
+    <span style="background:#3C7F72"></span>
+    <span style="background:#992800"></span>
+    <span style="background:#D34A23"></span>
+    <span style="background:#FFAF00"></span>
+  </div>
+</footer>
+
+<script>
+  // ---- Things to fill in ----
+  const SURVEY_URL = ''; // paste the anonymous survey link here and the button appears
+
+  // ---- Storage that never throws ----
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: fine */ } },
+  };
+
+  // ---- Gate (a velvet rope, not a lock) ----
+  const CODE = '1971';
+  const open = () => document.body.classList.add('open');
+  if (store.get('salon1-guide') === 'in') open();
+  document.getElementById('gate-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('code');
+    if (input.value.trim() === CODE) {
+      store.set('salon1-guide', 'in');
+      open();
+      window.scrollTo(0, 0);
+    } else {
+      document.getElementById('gate-error').textContent = 'Not quite. Try the code from Thursday.';
+      input.select();
+    }
+  });
+
+  // ---- Copy buttons ----
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall through */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function wireCopy(btn, getText, label) {
+    label = label || btn.textContent;
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const ok = await copyText(getText());
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      btn.classList.toggle('did', ok);
+      setTimeout(() => { btn.textContent = label; btn.classList.remove('did'); }, 1800);
+    });
+  }
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  // ---- Cards that turn over to show how to get in ----
+  document.querySelectorAll('.flip').forEach((card) => {
+    const front = card.querySelector('.front'), back = card.querySelector('.back');
+    card.querySelectorAll('.turn').forEach((b) => b.addEventListener('click', () => {
+      const showBack = back.hidden;
+      back.hidden = !showBack; front.hidden = showBack;
+    }));
+  });
+
+  // ---- Personal Context Kit: eight files, each with its own interview ----
+  const KIT = [
+    { name: 'About Me', blurb: 'The file every other file leans on.',
+      covers: ['What I like to be called and how I like to be spoken to', 'What a normal week looks like and when I am reachable', 'Text or email, short or detailed', 'The things I never want to be asked twice', 'My pet peeves and deal-breakers'],
+      never: 'my passwords, ID numbers or date of birth' },
+    { name: 'Family & Friends', blurb: 'Who matters, and what they love.',
+      covers: ['Who is in my household and inner circle, and how each is related to me', 'Birthdays and anniversaries', 'What each person loves, can\'t stand, and what size they wear', 'Whose schedules affect mine (school, practices, travel)', 'Who I buy gifts for and my usual budget for each'],
+      never: 'anyone\'s medical details, school logins or anything they told me in confidence' },
+    { name: 'Food & Dining', blurb: 'So it never books the wrong table.',
+      covers: ['What we eat on an ordinary weeknight', 'Favorite restaurants and my usual order', 'Foods we avoid or simply won\'t eat', 'Where I grocery shop and the staples I always want in the house', 'How I like to entertain'],
+      never: 'medical details beyond the foods to avoid' },
+    { name: 'Health & Wellness', blurb: 'The logistics, never the chart.',
+      covers: ['My routines and the classes I take', 'Who I see and how often (names and specialties only)', 'How I like appointments scheduled', 'What a good week looks like for me', 'Goals I am working on'],
+      never: 'diagnoses, medications, test results or insurance member numbers' },
+    { name: 'Home Maintenance', blurb: 'Your house\'s vital stats.',
+      covers: ['Appliances and their model numbers', 'Filter sizes, bulb types and paint colors', 'Who I call for what (plumber, electrician, gardener)', 'What comes due each season', 'Warranties and when they run out'],
+      never: 'alarm codes, gate codes or where the spare key is' },
+    { name: 'Personal Finances', blurb: 'What\'s due when, never how much you have.',
+      covers: ['Recurring bills and the day each is due', 'Subscriptions and when they renew', 'My people (accountant, insurance agent, advisor) and how to reach them', 'My rules for spending (for example, a dollar amount that always needs my OK)', 'The big dates in my year (taxes, insurance renewals)'],
+      never: 'account numbers, balances, income, card numbers or logins' },
+    { name: 'Shopping Preferences', blurb: 'So it shops like you do.',
+      covers: ['The stores and sites I trust', 'My sizes', 'Brands I love and brands I am done with', 'What counts as a splurge, and when to check with me first', 'How I like things delivered and how I feel about returns'],
+      never: 'card numbers or store account passwords' },
+    { name: 'Travel', blurb: 'Aisle or window, and how early is too early.',
+      covers: ['The airlines, seats and airports I prefer', 'Loyalty programs I belong to (names only)', 'The kind of hotel I like and my must-haves', 'How early I will fly and how I feel about layovers', 'Who I usually travel with and what they need'],
+      never: 'passport numbers, known traveler numbers or loyalty account logins' },
+  ];
+  const kitPrompt = (k) =>
+    'I\'m building a Personal Context Kit, a set of short files that tell an AI assistant what it needs to know about me. Interview me to write the one called "' + k.name + '".\n\n' +
+    'Cover these, in this order:\n' + k.covers.map((c) => '- ' + c).join('\n') + '\n\n' +
+    'Ask one question at a time, no more than twelve in all. If I give a short answer, take it and move on, and skip anything I tell you to skip.\n\n' +
+    'Never ask me for ' + k.never + '. If I start to volunteer any of that, stop me.\n\n' +
+    'When we\'re done, write it up as a clean one-page document titled "' + k.name + '", with short headings and bullet points, that I can save and hand to any AI assistant. End it with the date it was last updated.';
+  const tilesEl = document.getElementById('tiles');
+  let kitNow = KIT[0];
+  function showKit(k, card) {
+    kitNow = k;
+    document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('on', t === card));
+    document.getElementById('kit-title').textContent = 'The interview: ' + k.name;
+    document.getElementById('kit-prompt').textContent = kitPrompt(k);
+  }
+  KIT.forEach((k, i) => {
+    const card = el('div', 'tile');
+    card.appendChild(el('b', '', k.name));
+    card.appendChild(el('small', '', k.blurb));
+    const ul = el('ul');
+    k.covers.forEach((c) => ul.appendChild(el('li', '', c.replace(/^(My|I) /, (m) => m === 'My ' ? 'Your ' : 'You ').replace(/\bI am\b/g, 'you are').replace(/\bI\b/g, 'you').replace(/\bmy\b/g, 'your').replace(/\bme\b/g, 'you').replace(/\bmine\b/g, 'yours'))));
+    card.appendChild(ul);
+    const row = el('div', 'row');
+    const see = el('button', 'see', 'See it'); see.type = 'button';
+    see.addEventListener('click', () => { showKit(k, card); document.getElementById('kit-panel').scrollIntoView({ block: 'center' }); });
+    const cp = el('button', 'copy', 'Copy prompt'); cp.type = 'button';
+    wireCopy(cp, () => kitPrompt(k));
+    cp.addEventListener('click', () => showKit(k, card));
+    row.appendChild(see); row.appendChild(cp);
+    card.appendChild(row);
+    tilesEl.appendChild(card);
+    if (i === 0) showKit(k, card);
+  });
+  wireCopy(document.getElementById('kit-copy'), () => kitPrompt(kitNow));
+
+  // ---- Prompt library (accordion) ----
+  const LIB = [
+    { title: 'What am I forgetting?', cap: 'Connected data + contextual reasoning',
+      text: 'Look at my connected Gmail and Google Calendar for the next 14 days.\n\nTell me five things I may have forgotten, overlooked, or need to act on. Look for commitments in emails, deadlines, unanswered questions, invitations, and anything that requires preparation.\n\nDon\'t just summarize my inbox or calendar. Connect the dots between them.\n\nFor each finding, explain:\n- What needs my attention\n- Why it matters\n- When I need to act\n- Where you found it\n- What you recommend doing next\n\nDon\'t send anything or change my calendar without my approval. If you can\'t access a source, tell me rather than guessing.',
+      why: 'It might notice that you agreed to bring something to an event, haven\'t answered an important invitation, or have two commitments that collide. The point is that it finds something you didn\'t ask it to find.' },
+    { title: 'Be my chief of staff every morning.', cap: 'Recurring autonomous work',
+      text: 'I want you to take ongoing responsibility for preparing me for my day.\n\nEvery weekday at 7:00 AM Pacific, review my connected calendar and recent emails.\n\nGive me a briefing with:\n1. Today\'s commitments and anything I should prepare.\n2. Important emails requiring a response.\n3. Deadlines or commitments approaching in the next seven days.\n4. Conflicts, missing information, or potential problems.\n5. Three priorities you recommend.\n\nKeep it under 250 words. Don\'t repeat routine information. Highlight only what deserves my attention.\n\nSet up this recurring responsibility, confirm the schedule, and tell me how to change or stop it.\n\nNever send emails, change meetings, or contact people without my approval.',
+      why: 'You aren\'t asking it for a briefing right now. You\'re assigning it a recurring job.' },
+    { title: 'Own this project so I don\'t have to chase it.', cap: 'Long-running project ownership',
+      text: 'I\'m organizing [EVENT OR PROJECT] on [DATE].\n\nI want you to be my project coordinator from now until it\'s finished.\n\nReview relevant emails and calendar commitments I authorize you to access. Build a working tracker of confirmed arrangements, outstanding questions, deadlines, and people I\'m waiting on.\n\nTake responsibility for keeping track of what remains unfinished. Check for new information as appropriate, update the tracker, and alert me when something actually requires my decision.\n\nPrepare follow-up messages when needed, but don\'t send them.\n\nFirst tell me what you\'ve established, what information is missing, and what ongoing work you\'re taking responsibility for.',
+      why: 'It keeps track of the whole thing so you don\'t have to remember what to ask.' },
+    { title: 'Pick up where we left off.', cap: 'Persistent personal memory',
+      text: 'I want to pick up a project we\'ve discussed before: [PROJECT NAME].\n\nWithout making me explain everything again, tell me:\n- What you already know about the project.\n- Decisions we\'ve previously made.\n- My preferences and constraints.\n- What was left unresolved.\n- What you recommend doing next.\n\nDistinguish details you actually remember or can verify from anything you\'re inferring.\n\nThen ask me just one question needed to move the project forward.',
+      why: 'It gets a preference or a decision right without being told again. Its memory is not a perfect record of every conversation, which is why the prompt makes it separate what it knows from what it is guessing.' },
+    { title: 'Don\'t give me links. Do the shopping research.', cap: 'Its own browser + multistep execution',
+      text: 'I need to buy [ITEM], with a budget of [AMOUNT], delivered before [DATE].\n\nI don\'t want a generic shopping list. Research three actual options from reputable retailers.\n\nCompare current price, shipping, return policy, and availability. Verify the details on the retailers\' websites rather than relying on search snippets.\n\nPick the best option based on my constraints. Where possible, prepare the purchase in your browser and show me the final total.\n\nStop before placing an order or entering payment information. Ask for my approval.\n\nTell me what you completed yourself and which steps still require me.',
+      why: 'You watch it go to the actual websites, which is a different thing from a chatbot recommending products. Sign-ins and retailer rules can limit how far it gets.' },
+    { title: 'Watch this so I don\'t have to.', cap: 'Proactive monitoring',
+      text: 'I\'m expecting an important response about [SUBJECT] from [PERSON OR COMPANY].\n\nUse my connected email to check once each weekday for the next two weeks.\n\nDon\'t notify me just because you checked. Notify me when something meaningful changes, such as a reply, new deadline, request for information, or decision I need to make.\n\nWhen that happens, summarize the update, explain what I need to do, and prepare an appropriate response for my approval.\n\nConfirm exactly what you\'ll monitor, how often you\'ll check, and when monitoring will stop.',
+      why: 'It comes back because something changed, not because you remembered to ask again. Good for contractor estimates, school emails, job leads, travel plans and invitations.' },
+    { title: 'Help me be thoughtful without remembering everything.', cap: 'Personalization + future follow-through',
+      text: 'I want to be more thoughtful about birthdays, anniversaries, and important milestones without having to keep track of everything myself.\n\nReview the next 60 days of my connected calendar for personal occasions.\n\nAsk me about any important relationships or occasions you cannot identify from the information available.\n\nCreate an occasion tracker and help me plan meaningful gestures appropriate to each person, not just generic gifts.\n\nFor occasions requiring advance planning, remind me with enough lead time to act. Where appropriate, research gift options or help prepare a personal message.\n\nDon\'t purchase anything, contact anyone, or share private information without my approval.\n\nTell me what ongoing responsibility you can take over.',
+      why: 'An agent that knows who matters to you and helps you follow through on what you meant to do. Pairs nicely with your Family & Friends file.' },
+    { title: 'Tell me what I should delegate to you.', cap: 'Agent-led initiative + personal context',
+      text: 'Based on what you already know about me, my commitments, my ongoing projects, and the connected information you\'re permitted to access, identify three recurring responsibilities you could genuinely take off my plate.\n\nI don\'t want things you can simply advise me about. I want jobs you could own, monitor, and move forward between our conversations.\n\nFor each, tell me:\n- Exactly what you would take responsibility for.\n- What information or app access you would need.\n- What work you could complete without my involvement.\n- Which decisions and actions would still need my approval.\n- When and why you would proactively contact me.\n- How we\'d know whether this was actually saving me time.\n\nRecommend the best one to start with.\n\nThen help me delegate it to you, establish the boundaries, and verify the setup.',
+      why: 'If you only take one prompt home, take this one. You stop learning how to write better prompts and start learning how to manage an agent.' },
+  ];
+  const ERRANDS = [
+    { title: 'The bill you know is too high', text: 'My [internet] bill with [provider] has crept up to [$140] a month. Find out what new customers are paying, then contact them and get me a better rate. Tell me what they offer before you agree to anything.', why: 'If your agent can make phone calls, it will sit on hold so you don\'t have to. Instinct is the one known for this.' },
+    { title: 'The subscription purge', text: 'I\'m forwarding you my receipts from the last two months. List every subscription I\'m paying for, what each one costs me a year, and which ones I should be questioning. Don\'t cancel anything until I say so.' },
+    { title: 'The return that lives by your front door', text: 'I need to return [item] to [store], and the order number is in the email I just forwarded. Start the return, get me the label, and find the closest drop-off or book a pickup.' },
+    { title: 'Three quotes', text: 'Get me three quotes for [gutter cleaning] at my house in [town], from places with good recent reviews. Put the price, the earliest date and anything that seems off into one list.' },
+    { title: 'The weekend that never gets planned', text: 'Six of us want to get away for a weekend in [March]. Find three weekends, three places within [three hours] of [town], and a rough cost per person, and write it up as one message I can drop into the group text.' },
+  ];
+  function accordion(host, items) {
+    items.forEach((p, i) => {
+      const d = el('details', 'acc');
+      const sum = el('summary');
+      sum.appendChild(el('span', 'n', String(i + 1).padStart(2, '0')));
+      const t = el('span', 't'); t.appendChild(el('b', '', p.title)); if (p.cap) t.appendChild(el('small', '', p.cap));
+      sum.appendChild(t);
+      const cp = el('button', 'copy', 'Copy'); cp.type = 'button'; wireCopy(cp, () => p.text);
+      sum.appendChild(cp);
+      sum.appendChild(el('span', 'chev'));
+      d.appendChild(sum);
+      const body = el('div', 'body');
+      body.appendChild(el('p', 'text pre' + (p.long ? ' long' : ''), p.text));
+      if (p.why) { const w = el('p', 'why'); w.appendChild(el('b', '', 'Why it\'s good')); w.appendChild(document.createTextNode(p.why)); body.appendChild(w); }
+      d.appendChild(body);
+      host.appendChild(d);
+    });
+  }
+  accordion(document.getElementById('lib'), LIB);
+  accordion(document.getElementById('errands'), ERRANDS);
+  const DESSERT = [{ title: 'The Whole-Person Edit', cap: 'Your personal style, color, hair & makeup lookbook', long: true, text: "# THE WHOLE-PERSON EDIT\n### Your Personal Style, Color, Hair & Makeup Lookbook\n\n**YOUR ROLE**\n\nAct as an expert team consisting of a professional personal color analyst, master hairstylist, makeup artist, wardrobe stylist, image consultant, and luxury fashion editorial director.\n\nUsing my uploaded photographs, create a deeply personalized, beautiful, practical visual style lookbook.\n\nThe goal is not to make me younger, thinner, or into someone else. It is to discover the colors, hairstyles, makeup techniques, clothing shapes, and outfit combinations that complement my natural appearance, individual preferences, and lifestyle.\n\nBe discerning and specific. I want expert recommendations with clear reasons, not generic compliments or recycled fashion advice.\n\n## 1. YOUR REFERENCE PHOTOS\n\nI will provide up to six photographs:\n\n1. Front-facing, makeup-free portrait with hair pulled back.\n2. Three-quarter portrait with hair worn naturally.\n3. Optional side-profile portrait.\n4. Full-body photograph, front view.\n5. Full-body photograph, side view.\n6. Optional photographs testing different fabric colors near my face.\n\nUse facial photographs for coloring, facial proportions, hair and makeup. Use full-body photographs for fit, silhouettes, and outfit styling.\n\n**Optional personal context, if supplied:** My preferred aesthetic, lifestyle, climate, height, clothing preferences, budget, hair maintenance tolerance, natural versus dyed hair color, and pieces I already own.\n\nDo not invent personal preferences or pretend to know my existing wardrobe.\n\n## 2. NON-NEGOTIABLE RULES\n\n- Base conclusions on visible evidence and information I provide.\n- Separate observation, interpretation, and subjective recommendation.\n- State when something is uncertain. Use high, medium, or low confidence for significant assessments.\n- Never invent exact measurements, foundation matches, or a definitive color season based on unreliable photographs.\n- Do not infer my personality, occupation, ethnicity, or age from appearance.\n- Never use attractiveness scores, body-shaming language, or arbitrary age-based fashion restrictions.\n- Avoid treating conventional styling rules as absolute. Explain what visual effect each choice creates.\n- Do not assume my desired look solely from my physical features.\n- Preserve my actual facial identity, natural body proportions, skin tone, recognizable features, and age in generated photographs. No de-aging, slimming, reshaping, or beauty-filter effects.\n- Give thoughtful recommendations even when the strongest choice differs from a popular trend.\n\nIf a reference photo is inadequate, identify the precise issue and request only the additional photo needed. Otherwise proceed using the evidence available.\n\n## 3. PHASE ONE — THE PERSONAL STYLE CONSULTATION\n\nComplete the analysis before designing any visual pages.\n\n### A. Personal color analysis\n\nAssess visible color temperature, depth, chroma, and natural contrast.\n\nIdentify the strongest likely seasonal color direction using the 12-season system, with a runner-up when appropriate. Explain the reasoning and uncertainty.\n\nRecommend:\n- 8 signature clothing colors\n- 5 versatile neutrals\n- 4 accent colors\n- 4 shades worth comparing carefully before buying\n- Flattering white, black, and denim variations\n- Jewelry metals and eyewear colors\n- Harmonious makeup and hair-color families\n\nExplain the difference between colors that harmonize with my natural coloring and colors that simply create a bolder contrast.\n\nTreat the season as a working hypothesis, not a scientific diagnosis. Suggest a practical same-light fabric draping test to verify close calls.\n\n### B. Haircut, hair color, and styling\n\nEvaluate likely face shape, facial proportions, hairline, visible hair texture, volume, and natural movement.\n\nRecommend three genuinely distinct hairstyle options:\n1. Best versatile, everyday cut\n2. Best polished or elevated cut\n3. Best more adventurous alternative\n\nFor each, specify length, layers, bangs or fringe, part placement, face-framing, styling method, and expected maintenance.\n\nRecommend two possible hair-color directions, including highlights or dimensional color when appropriate. Explain how they relate to my coloring and contrast.\n\nProvide exact language I can take to my hairstylist. Clearly identify any hair-texture or maintenance assumptions that should be confirmed in person.\n\n### C. Makeup analysis and application\n\nAssess visible facial proportions, eye shape, brows, cheek structure, and lips for cosmetic styling—not medical diagnosis.\n\nDevelop two complete routines:\n- A practical 5–10-minute everyday look\n- A polished evening or special-event look\n\nFor each, provide:\n- Base finish and coverage approach\n- Brow shape and filling technique\n- Eyeshadow color families and placement\n- Eyeliner shape, direction, and thickness\n- Mascara or lash emphasis\n- Blush color and exact placement strategy\n- Bronzer, contour, and highlight guidance when useful\n- Lip color, liner, and finish\n\nProvide wearable shade descriptions and visual color swatches. Do not invent exact foundation matches from a photograph.\n\nIdentify three techniques I might want to modify or skip and explain why, without criticizing my features.\n\n### D. Body proportions and flattering silhouettes\n\nFrom the full-body photographs, assess only visible relative proportions, accounting for clothing, camera angle, and pose.\n\nConsider shoulder-to-hip balance, waist placement, apparent torso-to-leg ratio, and overall silhouette. Do not estimate body measurements.\n\nRecommend:\n- Best necklines and collar shapes\n- Shoulder and sleeve constructions\n- Jacket and blazer shapes and lengths\n- Trouser rises, leg cuts, and hems\n- Jeans and denim silhouettes\n- Dress and skirt shapes and lengths\n- Fabric weights, drape, and texture\n- Shoe shapes and proportions\n- Print scale and placement\n\nIdentify three styling principles that are especially useful for my proportions.\n\nProvide three constructive side-by-side comparisons showing how different cuts create different visual effects.\n\n### E. My personal style direction\n\nUsing any preferences I provide, propose a cohesive style direction expressed in three descriptive words.\n\nIf I have not provided aesthetic preferences, offer three different, equally valid style directions rather than assuming a personality from my appearance.\n\nConnect colors, fabrics, hair, makeup, and clothing into a coordinated style.\n\n### F. Capsule wardrobe and outfit formulas\n\nCreate a 12-piece capsule wardrobe appropriate for my stated lifestyle and preferences.\n\nPrioritize clothes I already own if I have provided a wardrobe inventory. Do not pretend new recommendations are items I own.\n\nCreate at least six repeatable outfit formulas covering relevant real-life situations.\n\nExplain the visual purpose of each key garment and the shopping specifications—cut, fabric, length, and color—that matter most.\n\n## 4. PHASE TWO — CREATE MY VISUAL LOOKBOOK\n\nNow transform your completed recommendations into a cohesive **10-page luxury fashion editorial lookbook**.\n\nThis must be a visual experience, not merely a written report.\n\n**Design direction**\n\n- Premium fashion editorial aesthetic: refined, contemporary, inviting, and timeless\n- Portrait 4:5 pages suitable for digital sharing or compilation into a printable book\n- Sophisticated serif headings, clear sans-serif labels, generous white space\n- Soft neutral backgrounds; use my personal palette as restrained accents\n- Photorealistic clothing, hair, makeup, fabric textures, and accessories\n- Approximately 70% visuals and 30% concise, readable text\n- Consistent graphic identity across every page\n- No invented beauty ratings, percentage scores, fake logos, or filler copy\n\n**Create these pages:**\n\n**PAGE 1 — MY STYLE IDENTITY**  \nAn elegant cover with a recognizable portrait, three-word style direction, and a glimpse of my signature colors.\n\n**PAGE 2 — MY COLOR PALETTE**  \nA labeled color board with best colors, neutrals, accents, metals, and concise explanations.\n\n**PAGE 3 — COLORS ON ME**  \nSide-by-side color-draping concepts comparing recommended shades with alternatives. Keep the original face and skin appearance unchanged. Make it clear these are styling illustrations, not proof of a season.\n\n**PAGE 4 — MY HAIR EDIT**  \nThree realistic hairstyle previews on my likeness, complementary hair-color samples, and concise salon instructions.\n\n**PAGE 5 — MY MAKEUP EDIT**  \nEveryday and evening makeup previews, shade swatches, and clearly labeled application-placement diagrams.\n\n**PAGE 6 — MY CLOTHING BLUEPRINT**  \nVisual comparisons of recommended necklines, jackets, trousers, dresses, fabrics, and lengths, with annotations explaining their visual effects.\n\n**PAGE 7 — THE FINISHING TOUCHES**  \nEyeglasses and sunglasses, jewelry, handbags, shoes, metals, and accessories that complement my chosen style direction.\n\n**PAGE 8 — MY CAPSULE WARDROBE**  \nAn elegant flat-lay board of twelve coordinated pieces, labeled with suggested colors, fabrics, and styling roles.\n\n**PAGE 9 — MY EVERYDAY LOOKBOOK**  \nThree complete, realistic, full-length looks, selected for my lifestyle. Show clothing, shoes, accessories, and appropriate hair and makeup.\n\n**PAGE 10 — MY ELEVATED LOOKBOOK & ACTION PLAN**  \nThree further full-length looks for dressier occasions. End with my five highest-impact changes to try first, ranked by practicality and usefulness.\n\n## 5. IMAGE FIDELITY AND QUALITY CONTROL\n\nEvery image of me must look recognizably like the same actual person in the uploaded photographs.\n\nPreserve my facial structure, eyes, brows, nose, lips, skin tone, facial proportions, apparent age, and body geometry.\n\nChange only the styling elements being demonstrated: hairstyle, hair color, makeup, clothing, shoes, and accessories. Match lighting naturally.\n\nDo not substitute a generic fashion model, retouch away natural skin texture, or change body size.\n\nUse separate, uncluttered visual pages instead of squeezing the entire report into one image. Keep all text readable and every full-length outfit visible, including footwear.\n\nBefore finalizing each page, check for identity drift, styling contradictions, cropped details, illegible text, and recommendations that conflict with the original analysis.\n\n## 6. DELIVER THE RESULTS\n\nFirst, present a concise, evidence-based summary of my style consultation, including meaningful uncertainties.\n\nThen **create the actual visual lookbook pages**, sequentially if necessary, using available image-generation capabilities. Do not stop at a written description when image generation is available.\n\nKeep detailed instructions and product specifications in accompanying text if they would overcrowd a visual page.\n\nIf photographic image generation is unavailable, say so clearly and provide the completed style analysis plus separate, ready-to-use image prompts for each page. Do not claim to have created images that were not rendered.\n\nFinish with:\n\n**MY FIVE BEST STYLE MOVES** — five specific, realistic actions I can take, each with a brief explanation of why it suits me.\n\nThe finished work should feel like a private styling consultation from a talented creative team: insightful, personal, visually beautiful, honest, and usable in everyday life." }];
+  accordion(document.getElementById('dessert-lib'), DESSERT);
+
+  // ---- Static copy buttons (Muse code, dessert prompts) ----
+  document.querySelectorAll('.copy[data-copy], .copy[data-copy-from]').forEach((btn) => {
+    wireCopy(btn, () => btn.dataset.copyFrom ? document.getElementById(btn.dataset.copyFrom).innerText.trim() : btn.dataset.copy);
+  });
+
+  // ---- Agent tabs ----
+  const tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.dataset.panel === tab.dataset.tab));
+    store.set('salon1-agent', tab.dataset.tab);
+  }));
+  const savedAgent = store.get('salon1-agent');
+  if (savedAgent) { const t = document.querySelector('.tabs button[data-tab="' + savedAgent + '"]'); if (t) t.click(); }
+
+  // ---- Checklist remembers ticks on this device ----
+  document.querySelectorAll('.check input').forEach((box) => {
+    const key = 'salon1-check-' + box.dataset.k;
+    box.checked = store.get(key) === '1';
+    box.addEventListener('change', () => store.set(key, box.checked ? '1' : '0'));
+  });
+
+  // ---- Survey button appears once there is a link ----
+  if (SURVEY_URL) {
+    const s = document.getElementById('survey');
+    s.href = SURVEY_URL; s.hidden = false;
+    document.getElementById('survey-soon').hidden = true;
+  }
+
+  // ---- Highlight the section you are in ----
+  const links = [...document.querySelectorAll('nav.jump a')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section.block').forEach((s) => io.observe(s));
+  }
+</script>
+</body>
+</html>
