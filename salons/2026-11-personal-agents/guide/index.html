@@ -577,7 +577,9 @@
   // ---- Gate (a velvet rope, not a lock) ----
   const CODE = '1971';
   const open = () => document.body.classList.add('open');
-  if (store.get('salon1-guide') === 'in') open();
+  // ?gate in the link always shows the code screen first (for demos)
+  const forceGate = new URLSearchParams(location.search).has('gate');
+  if (!forceGate && store.get('salon1-guide') === 'in') open();
   document.getElementById('gate-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const input = document.getElementById('code');
