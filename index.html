@@ -129,6 +129,22 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .shell{position:absolute;left:calc(var(--R)*-.042);top:calc(var(--R)*.58);width:calc(var(--R)*.084);height:calc(var(--R)*.13);border-radius:calc(var(--R)*.012);background:linear-gradient(to bottom,#3C7F72 25%,#992800 25% 50%,#D34A23 50% 75%,#FFAF00 75%);box-shadow:0 6px 16px rgba(0,0,0,.6)}
 .lift{position:absolute;left:calc(var(--R)*.042);top:calc(var(--R)*.6);width:calc(var(--R)*.07);height:calc(var(--R)*.014);border-radius:calc(var(--R)*.007);background:#EFE2DD}
 
+/* Pick up the needle, drop it on a track. */
+.grab{position:absolute;left:calc(max(52px,var(--R)*.26)*-.5);top:calc(var(--R)*.34);width:max(52px,calc(var(--R)*.26));height:calc(var(--R)*.38 + 14px);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.deck.held .grab{cursor:grabbing}
+.grab::after{content:"";position:absolute;left:50%;top:calc(var(--R)*.305);width:calc(var(--R)*.2);aspect-ratio:1;border-radius:50%;border:2px solid var(--brand-amber);transform:translate(-50%,-50%);opacity:0;animation:nudge 2.4s ease-out 1.6s infinite}
+.deck.used .grab::after{animation:none}
+@keyframes nudge{0%{opacity:.9;transform:translate(-50%,-50%) scale(.5)}70%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.shell,.lift{transition:transform .18s ease,box-shadow .18s ease}
+.deck.held .shell{transform:scale(1.16);box-shadow:0 16px 26px rgba(0,0,0,.75)}
+.groove{position:absolute;left:0;top:0;width:calc(var(--R)*var(--gr,.9)*2);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:calc(var(--R)*.012) solid var(--brand-amber);opacity:0;transition:opacity .15s ease,width .12s ease;pointer-events:none}
+.deck.on .groove{opacity:.85}
+.spoke{transition:opacity .15s ease,color .15s ease}
+.deck.on .spoke{opacity:.3;color:var(--dim)}
+.deck.on .spoke.hot{opacity:1;color:var(--brand-amber)}
+.cue{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.92);padding:10px 18px;border-radius:999px;background:#FFFBF6;color:#191412;font-family:var(--display);font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.15;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transition:opacity .15s ease,transform .15s ease;pointer-events:none}
+.deck.say .cue{opacity:1;transform:translate(-50%,-50%)}
+
 /* ---------- 02 Darlene ---------- */
 .chat{background:#141110;border:1px solid #3a3431;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;min-height:min(58vh,480px)}
 .chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #2b2725}
@@ -348,8 +364,39 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 html.rm .scene{height:auto;margin-top:0}
 html.rm .pin{position:relative;height:auto;min-height:100vh;--e:1;--u:.5;--s:1}
 html.rm .clip{position:relative;min-height:100vh}
+/* Short windows (most laptops): size the type to the height too, so nothing slides under the header or the dock. */
+@media (min-width:900px) and (max-height:860px){
+  h2.huge{font-size:clamp(2.4rem,min(7.6vw,11vh),7.2rem)}
+  .hero-copy{gap:clamp(10px,2.2vh,22px)}
+  .hero-copy h1{font-size:clamp(2.2rem,min(5.5vw,9vh),5.2rem)}
+  .copy{gap:clamp(9px,1.8vh,18px)}
+  .about{padding:88px 6vw 92px;gap:clamp(12px,2.6vh,30px)}
+  .manifesto{font-size:clamp(1.9rem,min(6.1vw,8.6vh),5.6rem)}
+  .bio{max-width:900px}
+  .bio p{max-width:84ch;line-height:1.55}
+  .bio .row{margin-top:12px}
+  .outro{padding-top:88px;padding-bottom:92px;gap:clamp(10px,2.4vh,26px)}
+  .outro h2{font-size:clamp(2.6rem,min(7.6vw,13vh),8rem)}
+  .tb .cols{padding-top:84px;padding-bottom:92px}
+  .tb-panel{gap:8px}
+  .tb .copy p{max-width:60ch;font-size:.94rem;line-height:1.5}
+  .tb-name{font-size:clamp(1.3rem,3.2vh,2.1rem)}
+  .tb-tab{min-height:34px;padding:0 12px;font-size:.76rem}
+}
+@media (min-width:900px) and (max-height:660px){
+  .tb .copy>p,.outro small{display:none}
+  .btn{min-height:42px;padding:0 20px;font-size:.86rem}
+  .bio p{font-size:.88rem}
+  .hero-copy p{font-size:.92rem;line-height:1.5}
+  .hero-copy .hint{display:none}
+  .about{gap:9px}
+  .manifesto{font-size:clamp(1.9rem,min(6.1vw,7.8vh),5.6rem)}
+}
+@media (max-width:430px) and (max-height:640px){
+  .cols{align-content:start}
+}
 html.rm .rise,html.rm .par,html.rm .load{opacity:1;transform:none;animation:none}
-html.rm .caret,html.rm .hint i{animation:none}
+html.rm .grab::after,html.rm .caret,html.rm .hint i{animation:none}
 html.rm .msg{opacity:1;transform:none}
 html.rm .greet{display:none}
 html.rm .dock{display:none}
@@ -399,7 +446,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     <div class="caps amber load" style="--i:0">Track 01 · AI literacy for Generation X</div>
     <h1><span class="line"><span class="load" style="--i:1">Pull up a chair.</span></span><span class="line"><span class="load" style="--i:2">Let's figure <em>this</em></span></span><span class="line"><span class="load" style="--i:3">out together.</span></span></h1>
     <p class="load" style="--i:5">I'm Marisa Wilson. I spend my week testing AI tools, reading the research, and translating all of it into plain English for the generation that programmed the VCR for the whole family. <strong>No hype. No jargon. Just real talk.</strong></p>
-    <div class="caps hint load" style="--i:7"><i></i>Scroll to drop the needle</div>
+    <div class="caps hint load" style="--i:7"><i></i>Scroll, or drop the needle on a track</div>
   </div>
   <div class="deck" id="deck" aria-hidden="true">
     <div class="dglow"></div>
@@ -418,8 +465,9 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       </svg>
     </div>
     <div class="sheen"></div>
-    <div class="armbase"></div>
-    <div class="arm"><div class="weight"></div><div class="rod"></div><div class="pivot"></div><div class="shell"></div><div class="lift"></div></div>
+    <div class="groove"></div><div class="cue" id="cue"></div>
+    <div class="armbase" id="armBase"></div>
+    <div class="arm"><div class="weight"></div><div class="rod"></div><div class="pivot"></div><div class="shell"></div><div class="lift"></div><div class="grab" id="grab"></div></div>
   </div>
 </div></div>
 </section>
@@ -940,13 +988,69 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     menuItems.forEach(function (m, j) { m.classList.toggle('cur', j === i); });
   }
 
+  // The needle: pick it up, carry it across the record, let go over a track and it plays.
+  // The arm swings about its base, so each track is a slice of that swing, from the outer groove inwards.
+  var ARM = { rest: -26, now: -26, held: null, off: 0, spin: 0, play: false };
+  var IN = -4, STEP = 5.2, spokes = [].slice.call(document.querySelectorAll('.spoke')), grab = $('grab'), cue = $('cue');
+  function trackAt(deg) { var k = Math.floor((deg - IN) / STEP); return k < 0 ? -1 : Math.min(7, k); }
+  function setArm(deg) { ARM.now = deg; deck.style.setProperty('--arm', deg.toFixed(2) + 'deg'); }
+  (function () {
+    var a0 = 0, d0 = 0, x0 = 0, y0 = 0, down = false, moved = false, track = -1, timer = 0;
+    function angle(e) {
+      var b = $('armBase').getBoundingClientRect();
+      return Math.atan2(-(e.clientX - b.left - b.width / 2), e.clientY - b.top - b.height / 2) * 180 / Math.PI;
+    }
+    function show(k) {
+      track = k;
+      deck.classList.toggle('on', k > -1); deck.classList.toggle('say', k > -1);
+      spokes.forEach(function (s, j) { s.classList.toggle('hot', j % 8 === k); });
+      if (k < 0) return;
+      cue.textContent = ('0' + (k + 1)).slice(-2) + ' \u00b7 ' + TITLES[k];
+      var mid = IN + (k + .5) * STEP;
+      deck.style.setProperty('--gr', Math.sqrt(2.067 - 1.775 * Math.cos((45 - mid) * Math.PI / 180)).toFixed(3));
+    }
+    function letGo() { // the arm drifts back to wherever the scroll wants it
+      ARM.play = false; show(-1);
+      if (reduce) { ARM.held = null; setArm(6); return; }
+      ARM.off = ARM.held === null ? 0 : ARM.held - ARM.base; ARM.held = null;
+    }
+    grab.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault(); clearTimeout(timer);
+      down = true; moved = false; a0 = angle(e); d0 = ARM.now; x0 = e.clientX; y0 = e.clientY;
+      ARM.held = d0; ARM.off = 0; ARM.play = false; show(-1);
+      deck.classList.add('held');
+      try { grab.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    grab.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (!moved && Math.hypot(e.clientX - x0, e.clientY - y0) < 5) return;
+      if (!moved) { moved = true; deck.classList.add('used'); }
+      ARM.held = Math.max(-30, Math.min(IN + 8 * STEP, d0 + angle(e) - a0));
+      setArm(ARM.held);
+      var k = trackAt(ARM.held);
+      if (k !== track) show(k);
+    });
+    function end(e) {
+      if (!down) return;
+      down = false; deck.classList.remove('held');
+      if (!moved && e.type === 'pointerup') { cue.textContent = 'Drag me to a track'; deck.classList.add('say'); timer = setTimeout(letGo, 1500); return; }
+      if (track < 0 || e.type !== 'pointerup') { letGo(); return; }
+      var to = track;
+      ARM.held = IN + (to + .5) * STEP; setArm(ARM.held); ARM.play = true;
+      timer = setTimeout(function () { go(to); timer = setTimeout(letGo, to ? 1600 : 500); }, reduce ? 150 : 750);
+    }
+    grab.addEventListener('pointerup', end);
+    grab.addEventListener('pointercancel', end);
+  })();
+
   // Older pages link to the homepage as #darlene, #read and so on: land those on the right track.
   var HASH = { darlene: 1, read: 2, watch: 3, lab: 4, toolbox: 4, salons: 5, salon: 5, about: 6, connect: 7 }[location.hash.slice(1)] || 0;
   if (reduce) {
     root.classList.add('rm');
     darlene(1); portal(1); handwrite(1); cubePaint(1); cubeSolved = true;
     words.forEach(function (w) { w.classList.add('lit'); });
-    deck.style.cssText = 'left:72vw;top:50vh;--arm:6deg;--R:min(30vh,24vw)';
+    deck.style.cssText = 'left:72vw;top:50vh;--arm:6deg;--R:min(30vh,24vw)'; ARM.now = 6;
     if (HASH > 0) scenes[HASH].el.scrollIntoView();
     return;
   }
@@ -958,11 +1062,13 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
     W = Math.max(12, Math.min(26, Math.min(vw, V) * .024));
     if (vw >= 900) {
-      hero.R = Math.min(V * .4, vw * .25); hero.x0 = vw * .735; hero.y0 = V * .54; hero.lift = V * .3;
+      hero.R = Math.min(V * .38, vw * .238); hero.x0 = vw * .73; hero.y0 = V * .54; hero.lift = V * .3;
     } else {
       hero.R = Math.min(vw * .44, V * .245); hero.x0 = vw * .5; hero.y0 = V - hero.R * 1.12 - 8; hero.lift = V * .22;
     }
     deck.style.setProperty('--R', hero.R + 'px');
+    // Park the needle beside the record but always on screen, so there is something to pick up.
+    ARM.rest = -Math.asin(Math.max(.1, Math.min(.438, ((vw - 8 - hero.x0) / hero.R - .934) / .71))) * 180 / Math.PI;
     var bw = nb.offsetWidth, bh = nb.offsetHeight;
     if (vw >= 900) {
       NB.s0 = .84; NB.x0 = vw * .735 - bw / 2; NB.y0 = V * .52 - bh / 2; NB.x1 = vw / 2 + 4; NB.y1 = NB.y0;
@@ -1009,8 +1115,11 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       var h = clamp(sm / scenes[1].top), e1 = clamp((sm - scenes[1].top) / V), k = ease(h);
       var x = lerp(hero.x0, vw / 2, k), y = lerp(hero.y0, V / 2, k), sc = 1 + .14 * h + .55 * e1;
       deck.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + sc + ')';
-      deck.style.setProperty('--arm', (lerp(-26, 3, easeOut(clamp((h - .03) / .22))) + 10 * clamp((h - .3) / .7)) + 'deg');
-      platter.style.transform = 'rotate(' + (sm * .11) + 'deg)';
+      ARM.base = lerp(ARM.rest, 3, easeOut(clamp((h - .03) / .22))) + 10 * clamp((h - .3) / .7);
+      ARM.off = Math.abs(ARM.off) < .05 ? 0 : ARM.off * .88;
+      setArm(ARM.held === null ? ARM.base + ARM.off : ARM.held);
+      if (ARM.play) ARM.spin += 3.2;
+      platter.style.transform = 'rotate(' + (sm * .11 + ARM.spin) + 'deg)';
       heroCopy.style.setProperty('--hy', (-h * hero.lift) + 'px');
       heroCopy.style.opacity = 1 - clamp((h - .3) / .4);
     },
