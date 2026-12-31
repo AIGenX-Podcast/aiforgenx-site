@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My AI Lab — AI for GenX | Marisa Wilson</title>
+<title>My AI Lab · AI for GenX | Marisa Wilson</title>
 <meta name="description" content="Things I've built. Live AI tools and interactive projects made and shipped by Marisa Wilson, creator of AI for GenX.">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,14 +33,14 @@
   nav ul a.lab-link[aria-current="page"]{border-bottom:2px solid var(--brand-amber);padding-bottom:3px;}
 
   /* Header */
-  header.lab-hero{padding:64px 0 40px;}
+  header.lab-hero{padding:64px 24px 40px;}
   .eyebrow{font-size:0.75rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--brand-amber);margin-bottom:20px;}
   header.lab-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.06;text-wrap:balance;margin-bottom:24px;}
   header.lab-hero p{font-size:1.05rem;max-width:60ch;color:var(--muted-on-black);}
   header.lab-hero p strong{color:#fff;font-weight:500;}
 
   /* Card grid */
-  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 0 72px;}
+  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 24px 72px;}
   @media (max-width:760px){.lab-grid{grid-template-columns:1fr;}}
   .lab-card{background:var(--brand-cream);color:var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;}
   .lab-thumb{width:100%;aspect-ratio:16/10;display:block;}
@@ -73,9 +73,12 @@
   footer a{color:var(--brand-teal);text-decoration:none;}
   footer a:hover{color:var(--brand-amber);}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .lab-card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .lab-card.wide .lab-thumb{height:100%;aspect-ratio:auto}
+  @media (max-width:760px){.lab-card.wide{display:flex}.lab-card.wide .lab-thumb{aspect-ratio:16/10;height:auto}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Crect x='10' y='16' width='44' height='8' fill='%233C7F72'/%3E%3Crect x='10' y='26' width='44' height='8' fill='%23992800'/%3E%3Crect x='10' y='36' width='44' height='8' fill='%23D34A23'/%3E%3Crect x='10' y='46' width='44' height='8' fill='%23FFAF00'/%3E%3C/svg%3E">
-<meta property="og:title" content="My AI Lab — AI for GenX">
+<meta property="og:title" content="My AI Lab · AI for GenX">
 <meta property="og:description" content="Live AI tools and interactive projects, designed, built, and shipped by Marisa Wilson.">
 <meta property="og:url" content="https://aiforgenxpodcast.com/lab.html">
 <meta property="og:type" content="website">
@@ -94,9 +97,10 @@
   <nav aria-label="Main">
     <a class="wordmark" href="index.html"><img src="assets/logo.png" alt="AI for GenX"></a>
     <ul>
-      <li><a href="index.html#darlene">Ask Darlene</a></li>
-      <li><a href="index.html#read">Read</a></li>
-      <li><a href="index.html#watch">Watch &amp; Listen</a></li>
+      <li><a href="index.html#writing">My Writing</a></li>
+      <li><a href="index.html#podcast">My Podcast</a></li>
+      <li><a href="index.html#salons">AI Salons</a></li>
+      <li><a href="index.html#binder">The Binder</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#connect">Connect</a></li>
       <li><a class="lab-link" href="lab.html" aria-current="page">My AI Lab</a></li>
@@ -123,6 +127,22 @@
   Keep it to real, working, shipped things.
 -->
 <section class="wrap lab-grid" aria-label="Projects">
+
+  <!-- CARD: The Binder. Hidden until the page is ready: delete style="display:none" to show it. -->
+  <article class="lab-card wide" style="display:none">
+    <svg class="lab-thumb" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Binder">
+      <rect width="320" height="200" fill="#C86701"/><rect x="222" y="34.0" width="24" height="11.4" rx="4" fill="#FFAF00"/><rect x="222" y="47.4" width="24" height="11.4" rx="4" fill="#3C7F72"/><rect x="222" y="60.8" width="24" height="11.4" rx="4" fill="#D34A23"/><rect x="222" y="74.2" width="24" height="11.4" rx="4" fill="#FDD476"/><rect x="222" y="87.6" width="24" height="11.4" rx="4" fill="#6D9E8F"/><rect x="222" y="101.0" width="24" height="11.4" rx="4" fill="#ED8042"/><rect x="222" y="114.4" width="24" height="11.4" rx="4" fill="#EFE2DD"/><rect x="222" y="127.8" width="24" height="11.4" rx="4" fill="#111"/><rect x="222" y="141.2" width="24" height="11.4" rx="4" fill="#992800"/><rect x="222" y="154.6" width="24" height="11.4" rx="4" fill="#C86701"/>
+      <rect x="100" y="24" width="130" height="154" rx="9" fill="#46150f"/><rect x="106" y="30" width="118" height="142" rx="6" fill="none" stroke="#a8695a" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="163" y="102" text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="21" fill="#d9a36a">The Binder</text>
+      <path d="M202 132h32v20h-32a10 10 0 0 1 0-20z" fill="#74302a"/><circle cx="204" cy="142" r="4.5" fill="#FDD476"/>
+    </svg>
+    <div class="lab-body">
+      <p class="lab-tag">Live tool · The family binder</p>
+      <h2>The Binder</h2>
+      <p>The family binder, rebuilt for the years when you're looking after your kids, your parents and yourself all at once. Ten tabs, a filled-in sample page in each, and the words to ask AI for your own. <strong>Pull a tab.</strong></p>
+      <div class="lab-cta"><a class="btn btn-teal" href="binder/">Open the Binder</a></div>
+    </div>
+  </article>
 
   <!-- CARD: Ask Darlene -->
   <article class="lab-card">
@@ -374,7 +394,7 @@
 <div class="stripe-bar"></div>
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Marisa Wilson · AI for GenX</span>
+    <span>© <script>document.write(Math.max(2027,new Date().getFullYear()))</script><noscript>2027</noscript> Marisa Wilson · AI for GenX</span>
     <span><a href="index.html">← Back to home</a></span>
   </div>
 </footer>

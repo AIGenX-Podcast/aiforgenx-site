@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI for GenX: AI literacy for Generation X | Marisa Wilson</title>
-<meta name="description" content="AI literacy for GenX. No hype, no jargon, just real talk. Try Ask Darlene, read the weekly newsletter, and catch the AI for GenX podcast with Marisa Wilson.">
+<meta name="description" content="AI literacy for GenX. No hype, no jargon, just real talk. Read the essays, come to an AI Salon, and catch the AI for GenX podcast with Marisa Wilson.">
 <meta property="og:title" content="AI for GenX: Pull up a chair. Let's figure this out together.">
-<meta property="og:description" content="AI literacy for Generation X. Try Ask Darlene, read the newsletter, watch the podcast.">
+<meta property="og:description" content="AI literacy for Generation X. Read the essays, watch the podcast, come to an AI Salon.">
 <meta property="og:url" content="https://aiforgenxpodcast.com/">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Crect x='10' y='16' width='44' height='8' fill='%233C7F72'/%3E%3Crect x='10' y='26' width='44' height='8' fill='%23992800'/%3E%3Crect x='10' y='36' width='44' height='8' fill='%23D34A23'/%3E%3Crect x='10' y='46' width='44' height='8' fill='%23FFAF00'/%3E%3C/svg%3E">
@@ -16,7 +16,7 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Poppins:wght@300;400;500;600&family=Oswald:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Poppins:wght@300;400;500;600&family=Oswald:wght@500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 :root{
   --brand-black:#000000;--brand-teal:#3C7F72;--brand-rust:#992800;--brand-red-orange:#D34A23;
@@ -30,11 +30,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#000}
 body{background:#000;color:#fff;font-family:var(--body);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{overflow-x:clip}
 .stripe{background:linear-gradient(to bottom,#3C7F72 25%,#992800 25% 50%,#D34A23 50% 75%,#FFAF00 75%)}
 .caps{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
 .amber{color:var(--brand-amber)}
-.display{font-family:var(--display);font-weight:400}
-.ph{background:var(--brand-soft-gold);color:var(--ink);padding:1px 7px;border-radius:2px;font-family:var(--body);font-style:normal;font-weight:500;font-size:.78em;letter-spacing:0;white-space:nowrap}
 
 /* ---------- Fixed chrome ---------- */
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -47,7 +46,7 @@ body{background:#000;color:#fff;font-family:var(--body);font-weight:300;line-hei
 .menu-btn:hover,.menu-btn:focus-visible{border-color:var(--brand-amber);color:var(--brand-amber)}
 .menu-btn i{display:block;width:18px;height:8px;border-radius:1px}
 .dock{position:fixed;left:6vw;bottom:26px;z-index:50;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
-.dock.show{opacity:1;transform:none;pointer-events:auto}
+.dock.up{opacity:1;transform:none;pointer-events:auto}
 .mini{width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#000;box-shadow:0 0 0 1px #3a3431,0 8px 24px rgba(0,0,0,.7)}
 .mini span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle closest-side,#000 0 7%,#EFE2DD 7.5% 16%,#FFAF00 16.5% 22%,#D34A23 22.5% 28%,#992800 28.5% 34%,#3C7F72 34.5% 40%,transparent 40.5%),conic-gradient(from 20deg,#0b0b0b,#2a2522 12%,#0b0b0b 25%,#0b0b0b 50%,#2a2522 62%,#0b0b0b 75%)}
 .mini:focus-visible{outline:2px solid var(--brand-amber);outline-offset:3px}
@@ -68,11 +67,15 @@ body{background:#000;color:#fff;font-family:var(--body);font-weight:300;line-hei
 .mi:focus-visible{outline:none;text-decoration:underline}
 
 /* ---------- Scene engine ---------- */
-.scene{position:relative;pointer-events:none;height:calc(var(--len)*100vh);height:calc(var(--len)*100svh);margin-top:-200vh;margin-top:-200svh}
+/* Phones have two heights: toolbar showing (svh) and tucked away (lvh). Layout uses the short one, backgrounds fill the tall one; --x is the gap. */
+:root{--x:0px}
+@supports (height:100lvh){:root{--x:calc(100lvh - 100svh)}}
+#svh{position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+.scene{position:relative;pointer-events:none;height:calc(var(--len)*100vh);height:calc(var(--len)*100svh + var(--x));margin-top:-200vh;margin-top:calc(-200svh - var(--x))}
 .scene:first-child{margin-top:0}
 .scene:nth-child(1){z-index:1}.scene:nth-child(2){z-index:2}.scene:nth-child(3){z-index:3}.scene:nth-child(4){z-index:4}
 .scene:nth-child(5){z-index:5}.scene:nth-child(6){z-index:6}.scene:nth-child(7){z-index:7}.scene:nth-child(8){z-index:8}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none;--e:1;--u:0;--s:0}
+.pin{position:sticky;top:0;height:100vh;height:calc(100svh + var(--x));overflow:hidden;pointer-events:none;--e:1;--u:0;--s:0}
 .rings{position:absolute;inset:0;pointer-events:none;display:none}
 .clip{position:absolute;inset:0;overflow:hidden;background:#000;pointer-events:auto}
 .glow{position:absolute;inset:0;pointer-events:none}
@@ -81,12 +84,11 @@ body{background:#000;color:#fff;font-family:var(--body);font-weight:300;line-hei
 .ghost-num{position:absolute;font-family:var(--display);font-size:clamp(15rem,40vw,38rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px #3d3632;pointer-events:none;user-select:none}
 .band{position:absolute;left:0;white-space:nowrap;font-family:var(--display);font-size:clamp(7rem,22vw,20rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px #3d3632;pointer-events:none;user-select:none}
 
-.cols{position:absolute;inset:0;padding:96px 6vw 104px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center}
+.cols{position:absolute;inset:0 0 var(--x);padding:96px 6vw 104px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center}
 .copy{display:flex;flex-direction:column;gap:18px;min-width:0;position:relative}
 h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,7.2rem);line-height:.98;text-wrap:balance}
 .kicker{font-family:var(--editorial);font-style:italic;font-weight:500;font-size:clamp(1.25rem,2vw,1.9rem);line-height:1.25}
 .copy p{font-size:1.02rem;color:var(--muted);max-width:46ch}
-.copy p strong{color:#fff;font-weight:500}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:2px;font:inherit;font-weight:600;font-size:.92rem;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .12s ease,background .12s ease,color .12s ease,border-color .12s ease}
 .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
@@ -94,9 +96,8 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .btn.amberbg{background:var(--brand-amber);color:#000}
 .btn.ghost{background:transparent;color:#fff;border-color:var(--muted)}
 .btn.ghost:hover{border-color:var(--brand-amber);color:var(--brand-amber)}
-.btn.dark{background:var(--ink);color:#fff}
-.addr{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
 
+:root{--hand:"Reenie Beanie","Bradley Hand","Segoe Script",cursive}
 /* ---------- 01 Hero ---------- */
 .hero-copy{position:absolute;left:6vw;top:50%;width:min(41vw,600px);display:flex;flex-direction:column;gap:22px;--hy:0px;transform:translateY(calc(-50% + var(--hy)));z-index:3}
 .hero-copy h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.5vw,5.2rem);line-height:1.03}
@@ -118,7 +119,7 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,#050505 0 35.5%,transparent 36% 95%,#050505 95.5%)}
 .spokes{position:absolute;left:50%;top:50%;width:0;height:0}
 .spoke{position:absolute;left:0;top:calc(var(--R)*-.05);height:calc(var(--R)*.1);line-height:calc(var(--R)*.1);color:var(--dim);font-family:var(--display);font-size:calc(var(--R)*.068);white-space:nowrap;transform-origin:0 50%;transform:rotate(var(--a)) translateX(calc(var(--R)*.39))}
-.spoke:nth-child(8n+1){color:var(--brand-amber)}
+.spoke:nth-child(7n+1){color:var(--brand-amber)}
 .label{position:absolute;left:50%;top:50%;width:calc(var(--R)*.62);height:calc(var(--R)*.62);transform:translate(-50%,-50%);display:block}
 .sheen{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);border-radius:50%;pointer-events:none;background:conic-gradient(from 30deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.11) 18deg,rgba(255,255,255,0) 40deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.08) 200deg,rgba(255,255,255,0) 222deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 32%,#000 33%);mask:radial-gradient(circle closest-side,transparent 0 32%,#000 33%)}
 .armbase{position:absolute;left:calc(var(--R)*.774);top:calc(var(--R)*-.994);width:calc(var(--R)*.22);height:calc(var(--R)*.22);border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a524d,#1c1917 70%);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.7)}
@@ -145,29 +146,6 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .cue{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.92);padding:10px 18px;border-radius:999px;background:#FFFBF6;color:#191412;font-family:var(--display);font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.15;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transition:opacity .15s ease,transform .15s ease;pointer-events:none}
 .deck.say .cue{opacity:1;transform:translate(-50%,-50%)}
 
-/* ---------- 02 Darlene ---------- */
-.chat{background:#141110;border:1px solid #3a3431;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;min-height:min(58vh,480px)}
-.chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #2b2725}
-.chat-top b{font-family:var(--display);font-weight:400;font-size:18px}
-.chat-top .caps{margin-left:auto;color:var(--dim);font-size:9.5px}
-.ava{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle closest-side,#EFE2DD 0 34%,#FFAF00 36% 52%,#D34A23 54% 68%,#992800 70% 84%,#3C7F72 86% 100%)}
-.chat-body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:20px 18px}
-.greet{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 24px;font-family:var(--editorial);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.2;color:var(--muted);transition:opacity .3s ease}
-.greet.off{opacity:0}
-.msg{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
-.msg.on{opacity:1;transform:none}
-.msg.me{align-self:flex-end;max-width:84%;background:#2b2725;color:#fff;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:.92rem;line-height:1.55;font-weight:400}
-.msg.her{display:flex;gap:12px;align-items:flex-start;max-width:96%}
-.msg.her .caps{color:var(--brand-amber);font-size:9.5px;margin-bottom:4px}
-.her-text{font-family:var(--editorial);font-weight:600;font-size:clamp(1.3rem,2.1vw,1.9rem);line-height:1.2;color:#fff;min-height:3.6em}
-.composer{display:flex;align-items:center;gap:12px;margin:0 14px 14px;padding:10px 10px 10px 18px;background:#1f1b19;border:1px solid #3a3431;border-radius:14px;min-height:64px}
-.field{flex:1;min-width:0;font-size:.92rem;line-height:1.5;font-weight:400;color:#fff}
-.field .hintx{color:var(--dim)}
-.send{width:40px;height:40px;border-radius:10px;background:var(--brand-amber);display:grid;place-items:center;flex:none}
-.caret{display:inline-block;width:.09em;min-width:2px;height:.95em;margin-left:.06em;background:var(--brand-amber);vertical-align:-.12em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
 /* ---------- 03 Substack Articles ---------- */
 .fn .copy{transition:none}
 .nb{--bh:min(66vh,640px,57vw);--bh:min(66svh,640px,57vw);--bw:calc(var(--bh)*.77);--ln:calc(var(--bh)/19.5);position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);perspective:2400px;will-change:transform;z-index:2;--o:0;--sh:0}
@@ -179,14 +157,15 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
     #F7F1E8;
   box-shadow:2px 2px 0 #d5cbc0,4px 4px 0 #bdb2a6,7px 7px 0 #0c0c0c,0 30px 60px rgba(0,0,0,.75)}
 .nb-page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 14%,transparent 34%);opacity:calc(.35 + (1 - var(--o))*.65)}
-.nb-ink{position:absolute;left:16.5%;right:4%;top:calc(var(--ln)*1.26);font-family:"Patrick Hand","Comic Sans MS","Segoe Print",cursive;font-size:calc(var(--ln)*.93);line-height:var(--ln);color:#191412}
+.nb-ink{position:absolute;left:16.5%;right:4%;top:calc(var(--ln)*1.26);font-family:var(--hand);font-size:calc(var(--ln)*1.2);line-height:var(--ln);color:#191412;-webkit-text-stroke:.35px currentColor}
 .nb-ink a{display:block;color:inherit;text-decoration:none;margin-bottom:var(--ln)}
 .hw{display:block;position:relative}
-.hw .g{color:transparent}
+.hw .g{color:transparent;-webkit-text-stroke:0}
 .hw .l{position:absolute;left:0;right:0;top:0}
-.nb-h{font-size:calc(var(--ln)*1.75);line-height:calc(var(--ln)*2);color:#3C7F72;letter-spacing:.02em}
-.nb-d{color:#D34A23;font-size:.86em;letter-spacing:.04em}
-.nb-ink a:hover .nb-t,.nb-ink a:focus-visible .nb-t{background:linear-gradient(transparent 55%,rgba(255,175,0,.55) 55% 92%,transparent 92%)}
+.nb-h{font-size:calc(var(--ln)*1.78);line-height:calc(var(--ln)*2);color:#3C7F72;white-space:nowrap}
+.nb-d{color:#D34A23;font-size:.92em;letter-spacing:.03em}
+@media (hover:hover){.nb-ink a:hover .nb-t .l{text-decoration:underline;text-decoration-color:#D34A23;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+.nb-ink.wet a{pointer-events:none}
 .nb-ink a:focus-visible{outline:2px dashed #3C7F72;outline-offset:3px}
 .nb-ink a.nb-sub{color:#3C7F72;margin:0}
 .nb-sub .l{text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:.22em}
@@ -197,23 +176,76 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .nb-front::after,.nb-back::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh);pointer-events:none}
 .nb-label{position:absolute;left:25%;right:13%;top:19%;height:25%;background:#fdfbf7;border-radius:50%/11%;box-shadow:inset 0 0 0 calc(var(--bw)*.009) #fdfbf7,inset 0 0 0 calc(var(--bw)*.014) #191412,0 2px 6px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 9% 3%;color:#191412;text-align:center}
 .nb-label b{font-family:var(--body);font-weight:700;font-size:calc(var(--bw)*.052);line-height:1.12;letter-spacing:.07em;text-transform:uppercase}
-.nb-label i{display:block;width:100%;margin-top:calc(var(--bw)*.012);border-bottom:1.5px solid #8d847f;font-style:normal;font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:calc(var(--bw)*.062);line-height:1.22;color:#24408e}
-.nb-label i+i{font-size:calc(var(--bw)*.046);line-height:1.5}
+.nb-label i{display:block;width:100%;margin-top:calc(var(--bw)*.012);border-bottom:1.5px solid #8d847f;font-style:normal;font-family:var(--hand);font-size:calc(var(--bw)*.07);line-height:1.08;white-space:nowrap;color:#24408e}
+.nb-label i+i{font-size:calc(var(--bw)*.056);line-height:1.25}
 .nb-sticker{position:absolute;right:9%;bottom:8%;width:22%;aspect-ratio:1;border-radius:50%;transform:rotate(-14deg);border:calc(var(--bw)*.012) solid #fdfbf7;box-shadow:0 2px 5px rgba(0,0,0,.6)}
 .nb-back{transform:rotateY(180deg);border-radius:12px 2px 2px 12px;background:#cdbfb0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .14  0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29'/%3E%3C/svg%3E");color:#191412;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--ln)*.9);padding:9% 17% 9% 10%;box-shadow:inset 0 0 40px rgba(90,60,30,.25)}
 .nb-back::before{content:"";position:absolute;right:0;top:0;bottom:0;width:10.5%;background:linear-gradient(270deg,#000,#1d1a18 55%,#0a0a0a 86%,#2b2725)}
 .nb-line{display:flex;flex-direction:column;gap:2px;border-bottom:1.5px solid rgba(25,20,18,.45);padding-bottom:3px}
 .nb-line .caps{font-size:calc(var(--bw)*.022);color:#5D534E}
-.nb-line span:last-child{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:calc(var(--bw)*.062);line-height:1.15;color:#24408e}
-.nb-graf{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:calc(var(--bw)*.058);color:#992800;transform:rotate(-7deg);align-self:flex-end;margin-top:calc(var(--ln)*.6)}
+.nb-line span:last-child{font-family:var(--hand);font-size:calc(var(--bw)*.078);line-height:.98;color:#24408e}
+.nb-graf{font-family:var(--hand);font-size:calc(var(--bw)*.084);color:#992800;transform:rotate(-7deg);align-self:flex-end;margin-top:calc(var(--ln)*.6)}
 .nb-doodle{width:38%;height:auto;align-self:flex-start;transform:rotate(-5deg)}
 .nb-pencil{position:absolute;right:-9%;bottom:-4.5%;width:72%;height:auto;z-index:4;transform:rotate(-17deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.55));pointer-events:none}
+/* The little spiral notebook: articles other people published. Add one by copying an <a> inside .sp-ink. */
+.sp{--sw:270px;--sl:calc(var(--sw)/10.5);position:absolute;left:0;top:0;width:var(--sw);height:calc(var(--sw)*1.36);perspective:1600px;will-change:transform;z-index:5;--o:0}
+.sp-page,.sp-cover{position:absolute;inset:0;border-radius:4px 4px 12px 12px}
+.sp-page{background:linear-gradient(rgba(0,0,0,.2),transparent 14%),linear-gradient(rgba(122,104,84,.2) 1px,transparent 1px) 0 0/100% calc(var(--sl)*.5),linear-gradient(90deg,rgba(122,104,84,.2) 1px,transparent 1px) 0 0/calc(var(--sl)*.5) 100%,#FCF9F1;box-shadow:0 3px 0 #ddd5c6,0 6px 0 #bfb29d,0 9px 0 #b08b52,0 28px 50px rgba(0,0,0,.8)}
+.sp-ink{position:absolute;left:8%;right:5%;top:calc(var(--sl)*2);font-family:var(--hand);font-size:calc(var(--sl)*1.25);line-height:var(--sl);color:#191412;-webkit-text-stroke:.4px currentColor}
+.sp-ink a{display:block;color:inherit;text-decoration:none;margin-top:var(--sl)}
+.sp-h{white-space:nowrap;font-size:calc(var(--sl)*1.38);line-height:calc(var(--sl)*1.2);color:#992800}
+.sp-by{color:#3C7F72}
+.sp-t{font-size:calc(var(--sl)*1.68);line-height:calc(var(--sl)*1.4);margin:calc(var(--sl)*.35) 0 calc(var(--sl)*.5)}
+.sp-t .l{-webkit-text-stroke:.6px currentColor}
+.sp-go{color:#24408e}
+.sp-go .l{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+@media (hover:hover){.sp-ink a:hover .sp-t .l{text-decoration:underline;text-decoration-color:#D34A23;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+.sp-ink.wet a{pointer-events:none}
+.sp-ink a:focus-visible{outline:2px dashed #3C7F72;outline-offset:3px}
+.sp-cover{transform-style:preserve-3d;border:0;padding:0;font:inherit;cursor:pointer;transform-origin:50% 0;transform:rotateX(calc(var(--o)*354deg));background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 45%),radial-gradient(rgba(96,62,22,.16) .7px,transparent 1.1px) 0 0/5px 6px,radial-gradient(rgba(255,240,205,.3) .7px,transparent 1.1px) 2px 3px/7px 5px,#D8B476;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:#191412}
+.sp-cover{overflow:visible}
+.sp-cover>span{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sp-tag{left:9%;right:9%;top:38%;padding-top:6%;border-top:2px solid #2b1c0f;font:600 max(9px,calc(var(--sw)*.047))/1.5 var(--body);letter-spacing:.06em;color:#2b1c0f;text-align:left}
+.sp-tape{left:9%;right:0;top:19%;font:400 calc(var(--sw)*.165)/1 var(--display);color:#2b1c0f;text-align:left}
+.sp-bar{left:0;right:0;bottom:0;height:11%;border-radius:0 0 12px 12px;background:linear-gradient(#3C7F72 25%,#992800 25% 50%,#D34A23 50% 75%,#FFAF00 75%)}
+.sp-cover:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.inl{display:inline;border:0;padding:0;background:none;font:inherit;font-weight:500;color:#fff;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brand-amber);text-decoration-thickness:2px;text-underline-offset:4px}
+.inl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nb.shut .nb-cover{cursor:pointer}
+@media (hover:hover){.nb-front,.sp-cover{transition:filter .2s ease}.nb.shut:hover .nb-front,.sp-cover:hover{filter:brightness(1.12)}.inl:hover{color:var(--brand-amber)}}
+.sp-wire{position:absolute;left:3%;right:3%;top:calc(var(--sw)*-.052);height:calc(var(--sw)*.134);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40'%3E%3Ccircle cx='10' cy='31' r='4.4' fill='%23191412'/%3E%3Cpath d='M7 31V11a3.4 6.6 0 0 1 6.8 0V31' fill='none' stroke='%236b6460' stroke-width='3.6'/%3E%3Cpath d='M7 31V11a3.4 6.6 0 0 1 6.8 0V31' fill='none' stroke='%23e9e4de' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0/calc(100%/14) 100%;pointer-events:none;z-index:2}
 
 /* ---------- 04 Podcast ---------- */
 .tape{width:min(100%,560px);height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.8));transform:rotate(3deg)}
 
-/* ---------- 05 The Toolbox: the cube ---------- */
-#tbClip{--sv:0;--fc:#3C7F72}
+/* ---------- 05 The Binder ---------- */
+#tbClip{--sv:0;--bp:0;--bo:0}
+.tb-glow{position:absolute;inset:0;pointer-events:none;opacity:.3;background:radial-gradient(55vw 60vh at 74% 46%,#7a2a20,transparent 70%)}
+.tb .row{opacity:var(--sv)}
+.hero-copy .lablink{align-self:flex-start}
+.lablink{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-decoration-color:var(--brand-amber);text-underline-offset:5px}
+.bind-wrap{display:grid;place-items:center;perspective:1500px}
+.bind{--H:min(66vh,40vw);--H:min(66svh,40vw);--lea:radial-gradient(circle at 20% 10%,rgba(255,255,255,.15),transparent 45%),radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(120deg,#6a2820,#46150f 60%,#310d0a);position:relative;display:block;height:var(--H);width:calc(var(--H)*.76);color:#d9a36a;text-decoration:none;transform:translateY(calc((1 - var(--bp))*34vh)) rotateX(calc(6deg + (1 - var(--bp))*34deg)) rotateY(calc(-16deg - (1 - var(--bp))*70deg)) rotateZ(calc((1 - var(--bp))*-14deg))}
+.bind>*{position:absolute}
+.bind .bk,.bind .cv{inset:0;border-radius:calc(var(--H)*.035);background:var(--lea);box-shadow:0 30px 50px -12px rgba(0,0,0,.8)}
+.bind .pp{inset:2.4% 3% 2.4% 2%;border-radius:4px;background:repeating-linear-gradient(transparent 0 6.4%,#d3d0cb 6.4% 6.7%),#fff;overflow:hidden}
+.bind .pp:before{content:"";position:absolute;inset:0 0 auto;height:21%;background:var(--brand-amber)}
+.bind .tt{top:4%;bottom:4%;right:0;width:calc(var(--H)*.13);display:flex;flex-direction:column;gap:1%}
+.bind .tt i{flex:1;border-radius:0 9px 9px 0;background:linear-gradient(rgba(255,255,255,.3),transparent 22% 80%,rgba(0,0,0,.16)),var(--c);box-shadow:2px 3px 6px rgba(0,0,0,.45);transform:translateX(calc(var(--k)*66%))}
+.bind .cv{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:0 50%;transform:perspective(1200px) rotateY(calc(var(--bo)*-26deg));transition:transform .5s ease}
+.bind .cv:before{content:"";position:absolute;inset:2.6%;border:2px dashed #a8695a;border-radius:calc(var(--H)*.024)}
+.bind .cv b{font:400 calc(var(--H)*.116)/.95 var(--display);text-shadow:0 2px 1px #1d0605,0 -1px 0 #f3cf9d}
+.bind .cv span{font-size:max(13px,calc(var(--H)*.032));line-height:1.45;color:#e9bd8b;margin-top:5%;max-width:15em}
+.bind .cv u{position:absolute;right:-3%;top:74%;width:24%;height:9%;border-radius:99px 6px 6px 99px;background:radial-gradient(circle at 30% 50%,#fff,#b98d4d 9%,#79551f 16%,transparent 17%),linear-gradient(#74302a,#46150f);box-shadow:0 4px 8px rgba(0,0,0,.55)}
+@media (hover:hover){.bind:hover .cv,.bind:focus-visible .cv{transform:perspective(1200px) rotateY(-42deg)}}
+.soon-tag{border:1px dashed var(--brand-amber);color:var(--brand-amber);background:none;cursor:default}
+.soon-tag:hover{transform:none}
+.bind:focus-visible{outline:3px solid #fff;outline-offset:14px}
+
+/* ---------- 06 The Toy Box: the cube ---------- */
+@property --fc{syntax:'<color>';inherits:true;initial-value:#3C7F72}
+#toyClip{--sv:0;--fc:#3C7F72;transition:--fc .6s ease}
+.toy .tb-glow{position:absolute;inset:0;pointer-events:none;opacity:.24;background:radial-gradient(55vw 60vh at 76% 46%,var(--fc),transparent 70%)}
 .tb-panel{display:flex;flex-direction:column;gap:10px;min-height:10.5em;opacity:var(--sv)}
 .tb-name{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.1}
 .tb-name i{width:.62em;height:.62em;border-radius:22%;background:var(--fc);flex:none}
@@ -227,17 +259,19 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .cube-stage{position:relative;width:calc(var(--S)*1.7);height:calc(var(--S)*1.55);display:grid;place-items:center;perspective:calc(var(--S)*5.5);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .cube-stage.drag{cursor:grabbing}
 .cube{position:relative;width:var(--S);height:var(--S);transform-style:preserve-3d;will-change:transform}
-.cube.free{transition:transform .6s cubic-bezier(.3,1.25,.5,1)}
-.cf{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3.5%;padding:4.5%;background:#191412;border-radius:7%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.cf span{border-radius:16%;background-color:var(--c);background-image:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,0) 46%);box-shadow:inset 0 0 0 calc(var(--S)*.007) rgba(25,20,18,.4)}
-.cf b{position:absolute;left:4%;right:4%;top:50%;padding:.32em .25em .4em;background:#FFFBF6;color:#191412;font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.108);line-height:1.02;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.45);opacity:var(--sv);transform:translateY(-50%) rotate(-3deg) scale(calc(.8 + var(--sv)*.2))}
+/* Three rows that turn on their own, like the real thing. */
+.lay{position:absolute;left:0;width:var(--S);height:calc(var(--S)/3);transform-style:preserve-3d;will-change:transform}
+.cf,.cap{position:absolute;display:grid;background:#191412;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cf{inset:0;grid-template-columns:repeat(3,1fr);gap:3.5%;padding:1.9% 4%;border-radius:calc(var(--S)*.035)}
+.cap{left:0;top:calc(var(--S)/-3);width:var(--S);height:var(--S);grid-template-columns:repeat(3,1fr);gap:3.5%;padding:4%;border-radius:calc(var(--S)*.035)}
+.cf span,.cap span{border-radius:16%;background-color:var(--c);background-image:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,0) 46%);box-shadow:inset 0 0 0 calc(var(--S)*.007) rgba(25,20,18,.4)}
+.lay b{position:absolute;inset:2.4% 1.4%;border-radius:calc(var(--S)*.035);display:grid;place-items:center;padding:0 3%;color:var(--ink);background:linear-gradient(150deg,rgba(255,255,255,.16),transparent 45%),var(--fcol);font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.112);line-height:1.04;text-align:center;text-wrap:balance;opacity:var(--sv)}
 .cube-shadow{position:absolute;left:50%;bottom:0;width:calc(var(--S)*1.55);height:calc(var(--S)*.26);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);pointer-events:none;z-index:-1}
-.btn[hidden]{display:none}
 .cube-ctl{display:flex;align-items:center;gap:16px;color:var(--dim);opacity:var(--sv)}
 .cube-ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:1.15rem;line-height:1;cursor:pointer}
 .cube-ctl button:hover,.cube-ctl button:focus-visible{border-color:var(--brand-amber);color:var(--brand-amber);outline:none}
 
-/* ---------- 06 AI Salons: the curtain goes up ---------- */
+/* ---------- 07 AI Salons: the curtain goes up ---------- */
 .theatre{--trw:28px;--vs:5px;background:transparent;--close:1;--open:0;--bill:1;--tk:0;--bunch:.8}
 .stage{position:absolute;inset:0;background:radial-gradient(90vw 80vh at 50% 46%,#1c0f09,#060505 72%);opacity:0}
 .pin.closed .stage{opacity:1}
@@ -265,7 +299,7 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .bill::before{content:"";position:absolute;left:50%;top:50%;width:min(96vw,900px);height:min(70vh,520px);transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(10,2,0,.78),rgba(10,2,0,.5) 55%,transparent)}
 .bill .kicker{color:var(--brand-cream);max-width:34ch}
 .bill .go{color:var(--muted);margin-top:8px}
-.show{--tw:min(84vw,640px,84vh);--tw:min(84vw,640px,84svh);position:absolute;left:50%;top:50%;z-index:4;width:var(--tw);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px);
+.show{--tw:min(84vw,640px,84vh);--tw:min(84vw,640px,84svh);position:absolute;left:50%;top:calc(50% - var(--x)/2);z-index:4;width:var(--tw);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px);
   opacity:var(--tk);visibility:hidden;will-change:transform,opacity;
   transform:translate(-50%,-50%) scale(calc(.93 + var(--tk)*.07))}
 .show.on{visibility:visible}
@@ -277,24 +311,27 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
 .tix text{font-family:"Oswald","Arial Narrow","Helvetica Neue",Arial,sans-serif;text-transform:uppercase}
 
 /* ---------- 06 About Me ---------- */
-.about{position:absolute;inset:0;padding:100px 6vw 108px;display:flex;flex-direction:column;justify-content:center;gap:4.5vh}
+.about{position:absolute;inset:0 0 var(--x);padding:100px 6vw 108px;display:flex;flex-direction:column;justify-content:center;gap:4.5vh}
 .manifesto{position:relative;font-family:var(--editorial);font-weight:600;font-size:clamp(2.1rem,6.1vw,5.6rem);line-height:1.06;max-width:17ch;text-wrap:balance}
 .manifesto .w{color:#4a423d;transition:color .35s ease}
 .manifesto .w.lit{color:#fff}
 .manifesto .w.lit.hot{color:var(--brand-amber)}
 .bio{display:flex;align-items:center;gap:28px;max-width:820px}
-.bio h3{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.15;margin-bottom:8px}
 .bio p{color:var(--muted);font-size:.96rem;max-width:56ch}
 
 /* ---------- 07 Connect ---------- */
-.outro{position:absolute;inset:0;padding:100px 6vw 96px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.outro{position:absolute;inset:0 0 var(--x);padding:100px 6vw 96px;display:flex;flex-direction:column;justify-content:center;gap:26px}
 .outro{padding-right:calc(6vw + min(70vh,42vw) + 4vw)}
 .outro h2{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7.6vw,8rem);line-height:.95;position:relative}
-.outro p{color:var(--muted);max-width:40ch;position:relative}
+.outro p{color:var(--muted);max-width:48ch;position:relative}
+.outro p a{color:#fff;text-decoration:underline;text-decoration-color:var(--brand-amber);text-underline-offset:4px}
+.outro p a:hover,.outro p a:focus-visible{color:var(--brand-amber)}
 .outro .row{position:relative}
 .outro small{position:relative;color:var(--dim);font-size:.78rem;margin-top:10px}
 .portal{position:absolute;right:6vw;top:50%;width:min(70vh,42vw);aspect-ratio:1;transform:translateY(-50%);filter:drop-shadow(0 0 70px rgba(153,40,0,.4))}
 .portal>div{position:absolute;inset:0;border-radius:50%}
+/* The 07 drops down the right side, in front of the vinyl and behind the photo. */
+.portal>.gn7{inset:auto;right:-8vw;top:calc(50% - 52vh);--py:60vh;border-radius:0;-webkit-text-stroke-color:#5a514b}
 .p-vinyl{background:conic-gradient(from 30deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.1) 18deg,rgba(255,255,255,0) 40deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.08) 200deg,rgba(255,255,255,0) 222deg),repeating-radial-gradient(circle closest-side,#0b0b0b 0 1.5px,#181513 1.5px 3px);box-shadow:0 0 0 1px #2b2725}
 .p-photo{background:#8f8f8f url("assets/marisa-wilson.jpg") center/cover no-repeat;clip-path:circle(7.5%)}
 
@@ -304,7 +341,7 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
   .wordmark{gap:8px}
   .wordmark .mic{height:42px;margin:0}
   .dock{left:20px;bottom:20px}
-  .cols{padding:78px 20px 92px;grid-template-columns:minmax(0,1fr);gap:18px;align-content:center}
+  .cols{padding:78px 20px 92px;grid-template-columns:minmax(0,1fr);gap:18px;align-content:center;align-content:safe center}
   .copy{gap:10px}
   .copy p{font-size:.9rem;line-height:1.6}
   .kicker{font-size:1.15rem}
@@ -313,22 +350,38 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
   .hero-copy h1{font-size:clamp(2.2rem,10.4vw,3.2rem)}
   .hero-copy p{font-size:.9rem;line-height:1.6}
   .hint{display:none}
-  .chat{min-height:0}
-  .chat-top{padding:10px 14px}
-  .chat-body{min-height:190px;padding:14px;gap:12px}
-  .msg.me{font-size:.82rem;padding:10px 13px}
-  .her-text{font-size:1.2rem;min-height:3.7em}
-  .composer{margin:0 10px 10px;min-height:52px;padding:8px 8px 8px 14px}
-  .field{font-size:.82rem}
-  .send{width:34px;height:34px}
   .tape{width:min(100%,330px);margin:0 auto}
+  .mx .cols{align-content:start;row-gap:42px;padding-bottom:0}
+  .short .mx .tape{width:min(100%,290px)}
+  .mx .copy>p{font-size:.86rem;line-height:1.48}
+  .mx .row{gap:8px;flex-wrap:nowrap}
+  .mx .row .btn{padding:0 13px;font-size:.8rem;white-space:nowrap}
+  .tiny .mx .copy{gap:7px}
+  .tiny .mx .copy>p{font-size:.8rem;line-height:1.42}
+  .tiny .mx .row .btn{padding:0 11px;font-size:.76rem}
   .theatre{--bunch:.9}
   .fn .cols{align-content:start}
-  .tb .copy>p,.tb-tabs{display:none}
+  .tb .copy>p{font-size:.88rem;line-height:1.5}
+  .tb-tabs{display:none}
+  .toy .copy>p{font-size:.86rem;line-height:1.45}
+  .short .toy .copy>p{display:none}
+  .short .bio .row{flex-wrap:nowrap}
+  .short .bio .row .btn{padding:0 14px;font-size:.8rem;white-space:nowrap}
+  .short .bio .lablink{white-space:nowrap;font-size:.86rem}
+  .tiny .manifesto{font-size:min(1.9rem,5.6vh)}
+  .bio .row{gap:14px;margin-top:12px}
   .tb-panel{min-height:9.6em;gap:8px}
-  .cube-wrap{--S:min(36vw,19vh);--S:min(36vw,19svh)}
+  .cube-wrap{--S:min(40vw,20vh);--S:min(40vw,20svh)}
   .cube-ctl button{width:44px;height:44px}
-  .fn .copy p{display:none}
+  .bind .cv span{display:none}
+  .bind-wrap{padding-top:16px}
+  .bind{--H:min(74vw,37vh);--H:min(74vw,37svh)}
+  .fn .copy>p{font-size:.86rem;line-height:1.48}
+  .fn .row{gap:8px;flex-wrap:nowrap}
+  .fn .row .btn{padding:0 13px;font-size:.8rem;white-space:nowrap}
+  .tiny .fn .copy>p{font-size:.8rem;line-height:1.42}
+  .tiny .fn .copy{gap:7px}
+  .tiny .fn .row .btn{padding:0 10px;font-size:.76rem}
   .nb{--bh:min(64vh,640px,109vw);--bh:min(64svh,640px,109vw)}
   .nb-pencil{right:-3%}
   .theatre{--trw:16px;--vs:4px}
@@ -336,10 +389,13 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
   .about{padding:78px 20px 96px;gap:22px}
   .bio{gap:16px;align-items:flex-start}
   .bio p{font-size:.86rem;line-height:1.55}
+  .portal>.gn7{right:calc(50% - 53vw);top:auto;bottom:calc(29vh - 92px)}
   .outro{padding:78px 20px 110px;justify-content:flex-start;gap:14px}
   .outro h2{font-size:clamp(2.6rem,13vw,3.6rem)}
-  .outro p{font-size:.9rem;line-height:1.6}
-  .portal{right:auto;left:50%;top:auto;bottom:92px;width:min(70vw,calc(100svh - 500px));transform:translateX(-50%)}
+  .outro p{font-size:.9rem;line-height:1.55}
+  .outro .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .outro .row .btn{padding-left:0;padding-right:0;justify-content:center;text-align:center;font-size:.82rem}
+  .portal{right:auto;left:50%;top:auto;bottom:calc(92px + var(--x));width:var(--pw,min(60vw,calc(100svh - 590px)));transform:translateX(-50%)}
   .mi b{font-size:clamp(1.35rem,min(4.8vh,8.2vw),2.3rem)}
 }
 @media (max-width:430px){
@@ -349,18 +405,32 @@ h2.huge{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,7.6vw,
   .wordmark .caps{font-size:9px!important;letter-spacing:.1em}
   .menu-btn{padding:0 13px;gap:8px;font-size:11px;letter-spacing:.14em}
 }
-@media (max-width:899px) and (max-height:760px){
-  .hero-copy p,.copy .kicker,.bio .row,.chat-top,.outro p,.outro small,.dar p,.dar .addr{display:none}
-  .chat-body{min-height:150px}
-  .tb .cols{gap:10px;padding-bottom:64px}
-  .tb .copy{gap:6px}
-  .tb-panel p{font-size:.82rem;line-height:1.45}
-  .cube-wrap{--S:min(36vw,15vh);--S:min(36vw,15svh)}
-  .her-text{font-size:1.05rem}
-  .portal{width:min(62vw,calc(100svh - 400px))}
+/* .short and .tiny are set by script from the layout height; a max-height query would read the taller toolbar-hidden screen. */
+@media (max-width:899px){
+  .short .hero-copy p,.short .copy .kicker,.short .outro small{display:none}
+  .short .tb .cols{gap:10px;padding-bottom:64px}
+  .short .tb .copy{gap:6px}
+  .short .toy .cols{gap:10px;padding-bottom:64px}
+  .short .toy .copy{gap:6px}
+  .short .tb-panel p{font-size:.82rem;line-height:1.45}
+  .short .cube-wrap{--S:min(40vw,19vh);--S:min(40vw,19svh)}
+  .tiny .cube-wrap{--S:min(40vw,16vh);--S:min(40vw,16svh)}
+  .short .bind{--H:min(70vw,33vh);--H:min(70vw,33svh)}
+  .tiny .bind-wrap{padding-top:0}
+  .tiny .bind{--H:min(60vw,26vh);--H:min(60vw,26svh)}
+  .tiny .tb .copy>p{font-size:.82rem}
+  .short .outro h2{font-size:clamp(2.1rem,12vw,3.4rem)}
+  .short .outro h2 br{display:none}
+  .tiny .hero-copy{top:72px;gap:2px}
+  .tiny .hero-copy .caps{letter-spacing:.14em;white-space:nowrap}
+  .tiny .outro p{display:none}
+  .tiny .about{gap:9px;padding-top:74px;padding-bottom:14px}
+  .tiny .bio p{font-size:.79rem;line-height:1.42}
+  .tiny .bio .row{margin-top:6px}
 }
 
 /* ---------- Reduced motion: a plain stacked page ---------- */
+html.rm{--x:0px}
 html.rm .scene{height:auto;margin-top:0}
 html.rm .pin{position:relative;height:auto;min-height:100vh;--e:1;--u:.5;--s:1}
 html.rm .clip{position:relative;min-height:100vh}
@@ -377,14 +447,14 @@ html.rm .clip{position:relative;min-height:100vh}
   .bio .row{margin-top:12px}
   .outro{padding-top:88px;padding-bottom:92px;gap:clamp(10px,2.4vh,26px)}
   .outro h2{font-size:clamp(2.6rem,min(7.6vw,13vh),8rem)}
-  .tb .cols{padding-top:84px;padding-bottom:92px}
+  .tb .cols,.toy .cols{padding-top:84px;padding-bottom:92px}
   .tb-panel{gap:8px}
-  .tb .copy p{max-width:60ch;font-size:.94rem;line-height:1.5}
+  .tb .copy p,.toy .copy p{max-width:60ch;font-size:.94rem;line-height:1.5}
   .tb-name{font-size:clamp(1.3rem,3.2vh,2.1rem)}
   .tb-tab{min-height:34px;padding:0 12px;font-size:.76rem}
 }
 @media (min-width:900px) and (max-height:660px){
-  .tb .copy>p,.outro small{display:none}
+  .tb .copy>p,.toy .copy>p,.outro small{display:none}
   .btn{min-height:42px;padding:0 20px;font-size:.86rem}
   .bio p{font-size:.88rem}
   .hero-copy p{font-size:.92rem;line-height:1.5}
@@ -392,18 +462,18 @@ html.rm .clip{position:relative;min-height:100vh}
   .about{gap:9px}
   .manifesto{font-size:clamp(1.9rem,min(6.1vw,7.8vh),5.6rem)}
 }
-@media (max-width:430px) and (max-height:640px){
-  .cols{align-content:start}
+@media (max-width:430px){
+  .tiny .cols{align-content:start}
 }
 html.rm .rise,html.rm .par,html.rm .load{opacity:1;transform:none;animation:none}
-html.rm .grab::after,html.rm .caret,html.rm .hint i{animation:none}
-html.rm .msg{opacity:1;transform:none}
-html.rm .greet{display:none}
+html.rm .grab::after,html.rm .hint i{animation:none}
+@media (max-width:899px){.short .dock,.tiny .dock{visibility:hidden}}
 html.rm .dock{display:none}
-html.rm #tbClip{--sv:1}
-html.rm .cube.free{transition:none}
+html.rm #tbClip,html.rm #toyClip{--sv:1}
 html.rm .nb{--bh:min(52vh,560px,50vw);position:relative;justify-self:center;transform:rotate(-2deg)}
-html.rm .nb-cover{display:none}
+html.rm .fn .cols{position:relative}
+html.rm .nb-cover,html.rm .sp-cover{display:none}
+html.rm .sp{position:relative;justify-self:center;grid-column:1/-1;margin:30px 0}
 html.rm .nb-page::after{opacity:.2}
 html.rm .theatre{--close:1;--open:1;--bill:0;--tk:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:150px 14vw 110px;background:#060505;pointer-events:auto}
 html.rm .stage{opacity:1;display:contents}
@@ -437,6 +507,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
   <ol id="menuList"></ol>
 </nav>
 
+<i id="svh" aria-hidden="true"></i>
 <main id="main">
 
 <!-- 01 -->
@@ -446,6 +517,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     <div class="caps amber load" style="--i:0">Track 01 · AI literacy for Generation X</div>
     <h1><span class="line"><span class="load" style="--i:1">Pull up a chair.</span></span><span class="line"><span class="load" style="--i:2">Let's figure <em>this</em></span></span><span class="line"><span class="load" style="--i:3">out together.</span></span></h1>
     <p class="load" style="--i:5">I'm Marisa Wilson. I spend my week testing AI tools, reading the research, and translating all of it into plain English for the generation that programmed the VCR for the whole family. <strong>No hype. No jargon. Just real talk.</strong></p>
+    <a class="lablink load" style="--i:6" href="lab.html" data-go="6">See what I've built</a>
     <div class="caps hint load" style="--i:7"><i></i>Scroll, or drop the needle on a track</div>
   </div>
   <div class="deck" id="deck" aria-hidden="true">
@@ -472,45 +544,17 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 </div></div>
 </section>
 
-<!-- 02 -->
-<section class="scene" style="--len:4.6" data-reveal="iris" data-origin="center">
-<div class="pin"><div class="rings"></div><div class="clip">
-  <div class="glow" style="background:radial-gradient(60vw 60vh at 78% 40%,rgba(60,127,114,.28),transparent 70%)"></div>
-  <div class="ghost-num par" aria-hidden="true" style="right:-3vw;top:6vh;--py:-46vh">02</div>
-  <div class="cols">
-    <div class="copy dar">
-      <div class="caps amber rise" style="--i:0">Track 02 · The app everyone asks me about</div>
-      <h2 class="huge rise" style="--i:1">Ask Darlene</h2>
-      <p class="rise" style="--i:2">Darlene helps you say what you actually want so the AI finally gets it. <strong>She's free, there's no signup, and she isn't harvesting your data.</strong></p>
-      <div class="row rise" style="--i:3"><a class="btn amberbg" href="https://darlene.aiforgenxpodcast.com/" target="_blank" rel="noopener">Open Ask Darlene</a><span class="addr">darlene.aiforgenxpodcast.com</span></div>
-    </div>
-    <div class="par" style="--py:-14vh"><div class="rise" style="--i:3">
-      <div class="chat" aria-hidden="true">
-        <div class="chat-top"><span class="ava"></span><b>Ask Darlene</b><span class="caps">Free · No signup</span></div>
-        <div class="chat-body">
-          <div class="greet" id="greet">What are we asking the robot today, hon?</div>
-          <div class="msg me" id="msgMe"></div>
-          <div class="msg her" id="msgHer"><span class="ava"></span><div><div class="caps">Darlene</div><p class="her-text"><span id="typed"></span><span class="caret"></span></p></div></div>
-        </div>
-        <div class="composer"><div class="field"><span id="draft"></span><span class="caret" id="meCaret"></span><span class="hintx" id="hintx"> Ask Darlene anything</span></div><span class="send"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></span></div>
-      </div>
-      <p class="sr">Someone asks: <span id="askFull">Hi, so sorry to bother you, this is probably a dumb question, but could you possibly help me write an email to my landlord? Sorry! Thank you so much!!</span> Darlene answers: <span id="typedFull">Honey, stop apologizing to the chatbot. Tell me what you actually need and we'll get you there.</span></p>
-    </div></div>
-  </div>
-</div></div>
-</section>
-
-<!-- 03 -->
-<section class="scene fn" style="--len:5.6" data-reveal="up">
+<!-- 02 MY WRITING -->
+<section class="scene fn" style="--len:7.2" data-reveal="iris" data-origin="center">
 <div class="pin"><div class="rings"></div><div class="clip" style="background:#0d0d0d">
   <div class="glow" style="background:radial-gradient(50vw 60vh at 12% 80%,rgba(211,74,35,.2),transparent 70%)"></div>
-  <div class="ghost-num par" aria-hidden="true" style="left:-2vw;bottom:-4vh;--py:-40vh">03</div>
+  <div class="ghost-num par" aria-hidden="true" style="left:-2vw;bottom:-4vh;--py:-40vh">02</div>
   <div class="cols">
     <div class="copy" id="fnCopy">
-      <div class="caps amber rise" style="--i:0">Track 03 · Read</div>
-      <h2 class="huge rise" style="--i:1">Substack Articles</h2>
+      <div class="caps amber rise" style="--i:0">Track 02 · Read</div>
+      <h2 class="huge rise" style="--i:1">My Writing</h2>
       <div class="kicker rise" style="--i:2">Essays on AI, written for humans.</div>
-      <p class="rise" style="--i:3">I take the AI topics that sound intimidating and explain them for people who remember life before the internet. <strong>Subscribing is free.</strong></p>
+      <p class="rise" style="--i:3">I take whatever AI thing everybody's nodding along to and pretending to understand, try it out on my own life, and write down what happened for people who remember life before the internet. The <button type="button" class="inl" id="openBook">composition book</button> is my Substack, which is free, and the <button type="button" class="inl" id="openPad">little notebook</button> is where I keep the pieces other people were nice enough to publish.</p>
       <div class="row rise" style="--i:4"><a class="btn amberbg" href="https://aigenx.substack.com/subscribe?utm_source=website&amp;utm_medium=read" target="_blank" rel="noopener">Subscribe on Substack</a><a class="btn ghost" href="https://aigenx.substack.com/archive?utm_source=website&amp;utm_medium=archive" target="_blank" rel="noopener">Read the archive</a></div>
     </div>
     <div class="nb" id="nb">
@@ -520,7 +564,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
           <a data-note href="https://aigenx.substack.com/p/pump-the-brakes-sure-just-dont-take" target="_blank" rel="noopener"><span class="nb-d hw">Dec. 17, 2026 · the latest</span><span class="nb-t hw">Pump the Brakes, Sure. Just Don't Take Away the Keys.</span></a>
           <a data-note href="https://aigenx.substack.com/p/quizlet-the-golden-age-and-a-blue" target="_blank" rel="noopener"><span class="nb-d hw">Dec. 15, 2026</span><span class="nb-t hw">Quizlet, the Golden Age, and a Blue Book</span></a>
           <a data-note href="https://aigenx.substack.com/p/muse-apple-watch-app" target="_blank" rel="noopener"><span class="nb-d hw">Dec. 6, 2026</span><span class="nb-t hw">Pepe Le Muse Just Moved Onto My Apple Watch</span></a>
-          <a class="nb-sub hw" href="https://aigenx.substack.com/subscribe?utm_source=website&amp;utm_medium=read" target="_blank" rel="noopener">Subscribe on Substack, it's free</a>
+          <a class="nb-sub hw" href="https://aigenx.substack.com/subscribe?utm_source=website&amp;utm_medium=read" target="_blank" rel="noopener">Subscribe, it's free</a>
         </div>
       </div>
       <div class="nb-cover" id="nbCover" aria-hidden="true">
@@ -538,21 +582,31 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       </div>
       <svg class="nb-pencil" viewBox="0 0 300 24" aria-hidden="true"><rect x="0" y="2" width="24" height="20" rx="6" fill="#ED8042"/><rect x="22" y="1" width="20" height="22" fill="#b9aea3"/><path d="M27 1v22M32 1v22M37 1v22" stroke="#6b5f58" stroke-width="1.6"/><rect x="42" y="1" width="212" height="22" fill="#FFAF00"/><rect x="42" y="1" width="212" height="6" fill="#FDD476"/><rect x="42" y="17" width="212" height="6" fill="#C86701"/><polygon points="254,1 288,10 288,14 254,23" fill="#EFE2DD"/><polygon points="280,8 300,12 280,16" fill="#2b2725"/><text x="150" y="16" font-family="Poppins, sans-serif" font-size="7" font-weight="600" letter-spacing="1.6" fill="#7a3f00" text-anchor="middle">AI FOR GENX · NO. 2</text></svg>
     </div>
+    <div class="sp" id="sp">
+      <div class="sp-page" id="spPage">
+        <div class="sp-ink">
+          <div class="sp-h sw">Published Articles</div>
+          <a href="https://news.marketecture.tv/p/when-ai-stops-waiting-for-instructions" target="_blank" rel="noopener"><span class="sp-by sw">in Marketecture</span><span class="sp-t sw">When AI Stops Waiting for Instructions</span><span class="sp-go sw">Go read it</span></a>
+        </div>
+      </div>
+      <button type="button" class="sp-cover" id="spCover" aria-label="Open my notebook of published articles"><span class="sp-tape">Published</span><span class="sp-tag">Articles by<br>Marisa Wilson</span><span class="sp-bar"></span></button>
+      <div class="sp-wire" aria-hidden="true"></div>
+    </div>
   </div>
 </div></div>
 </section>
 
-<!-- 04 -->
-<section class="scene" style="--len:4" data-reveal="iris" data-origin="dock">
+<!-- 03 MY PODCAST -->
+<section class="scene mx" style="--len:4" data-reveal="iris" data-origin="dock">
 <div class="pin"><div class="rings"></div><div class="clip">
   <div class="glow" style="background:radial-gradient(60vw 50vh at 70% 55%,rgba(153,40,0,.34),transparent 70%)"></div>
   <div class="band par" aria-hidden="true" style="top:8vh;--px:-70vw">Watch &amp; Listen · Watch &amp; Listen · Watch &amp; Listen</div>
   <div class="band par" aria-hidden="true" style="bottom:4vh;left:-60vw;--px:70vw">Press play · Press play · Press play · Press play</div>
   <div class="cols">
     <div class="copy">
-      <div class="caps amber rise" style="--i:0">Track 04 · The podcast</div>
-      <h2 class="huge rise" style="--i:1">Watch &amp; Listen</h2>
-      <p class="rise" style="--i:2">The whole AI for GenX Podcast archive is on YouTube, Spotify and Apple Podcasts, so pick whichever one you already have open.</p>
+      <div class="caps amber rise" style="--i:0">Track 03 · Watch and listen</div>
+      <h2 class="huge rise" style="--i:1">My Podcast</h2>
+      <p class="rise" style="--i:2">This is me talking through AI the way I would if you were sitting across from me with a coffee, asking why ChatGPT keeps forgetting you or what on earth to do about your teenager, and most episodes are shorter than a trip to Costco. Play it on whichever app you already have open.</p>
       <div class="row rise" style="--i:3"><a class="btn amberbg" href="https://www.youtube.com/@AIGenX.Podcast" target="_blank" rel="noopener">YouTube</a><a class="btn ghost" href="https://open.spotify.com/show/6L6VlJIqWGmcHl85nDT6Is" target="_blank" rel="noopener">Spotify</a><a class="btn ghost" href="https://podcasts.apple.com/us/podcast/ai-for-genx-podcast/id1886824309" target="_blank" rel="noopener">Apple Podcasts</a></div>
     </div>
     <div class="par" style="--py:-22vh;--pr:-7deg"><div class="rise" style="--i:2">
@@ -565,7 +619,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
         <rect x="28" y="68" width="344" height="4" fill="#3C7F72"/><rect x="28" y="72" width="344" height="4" fill="#992800"/><rect x="28" y="76" width="344" height="4" fill="#D34A23"/><rect x="28" y="80" width="344" height="4" fill="#FFAF00"/>
         <rect x="84" y="98" width="232" height="64" rx="32" fill="#EFE2DD"/>
         <rect x="150" y="108" width="100" height="44" rx="4" fill="#2b2725"/>
-        <circle cx="150" cy="130" r="30" fill="#992800"/><circle cx="250" cy="130" r="22" fill="#992800"/>
+        <circle cx="118" cy="130" r="29.5" fill="#992800"/><circle cx="282" cy="130" r="29.5" fill="#992800"/><g fill="none" stroke="#6b1c00" stroke-width=".7"><circle cx="118" cy="130" r="26.8"/><circle cx="118" cy="130" r="24"/><circle cx="282" cy="130" r="26.8"/><circle cx="282" cy="130" r="24"/></g>
         <g id="reelL"><circle cx="118" cy="130" r="21" fill="#191412"/><g fill="#EFE2DD"><rect x="115.5" y="111" width="5" height="9"/><rect x="115.5" y="140" width="5" height="9"/><rect x="99" y="127.5" width="9" height="5"/><rect x="128" y="127.5" width="9" height="5"/></g><circle cx="118" cy="130" r="6" fill="#EFE2DD"/></g>
         <g id="reelR"><circle cx="282" cy="130" r="21" fill="#191412"/><g fill="#EFE2DD"><rect x="279.5" y="111" width="5" height="9"/><rect x="279.5" y="140" width="5" height="9"/><rect x="263" y="127.5" width="9" height="5"/><rect x="292" y="127.5" width="9" height="5"/></g><circle cx="282" cy="130" r="6" fill="#EFE2DD"/></g>
         <path d="M96 241 L112 194 H288 L304 241" fill="none" stroke="#191412" stroke-width="1.5"/>
@@ -577,32 +631,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 </div></div>
 </section>
 
-<!-- 05 -->
-<section class="scene tb" style="--len:5.2" data-reveal="x">
-<div class="pin"><div class="rings"></div><div class="clip" id="tbClip" style="background:#0d0d0d">
-  <div class="glow" style="background:radial-gradient(55vw 60vh at 76% 46%,rgba(60,127,114,.22),transparent 70%)"></div>
-  <div class="ghost-num par" aria-hidden="true" style="left:26vw;top:-6vh;--py:50vh">05</div>
-  <div class="cols">
-    <div class="copy">
-      <div class="caps amber rise" style="--i:0">Track 05 · Help yourself</div>
-      <h2 class="huge rise" style="--i:1">The Toolbox</h2>
-      <p class="rise" style="--i:2">Everything I've made that you can actually use, sorted by color so that nobody has to solve anything.</p>
-      <div class="tb-panel" aria-live="polite">
-        <div class="tb-name"><i></i><span id="tbName"></span></div>
-        <p id="tbDesc"></p>
-        <div class="row"><a class="btn amberbg" id="tbOpen" target="_blank" rel="noopener"></a></div>
-      </div>
-      <div class="tb-tabs rise" style="--i:4" id="tbTabs" role="tablist" aria-label="Tools on the cube"></div>
-    </div>
-    <div class="cube-wrap rise" style="--i:2">
-      <div class="cube-stage" id="cubeStage"><div class="cube" id="cube" aria-hidden="true"></div><div class="cube-shadow"></div></div>
-      <div class="cube-ctl"><button type="button" id="cubePrev" aria-label="Turn the cube to the previous side">&larr;</button><span class="caps">Drag it or turn it</span><button type="button" id="cubeNext" aria-label="Turn the cube to the next side">&rarr;</button></div>
-    </div>
-  </div>
-</div></div>
-</section>
-
-<!-- 06 -->
+<!-- 04 AI SALONS -->
 <section class="scene" style="--len:4.6" data-reveal="curtain">
 <div class="pin"><div class="rings"></div><div class="clip theatre" id="theatre">
   <div class="stage">
@@ -665,7 +694,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
   <div class="trim l" aria-hidden="true"></div><div class="trim r" aria-hidden="true"></div>
   <div class="valance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="bill">
-    <div class="caps amber">Track 06 · One night only</div>
+    <div class="caps amber">Track 04 · One night only</div>
     <h2 class="huge">AI Salons</h2>
     <p class="kicker">A small group, somebody's living room, and one useful AI thing working on your own phone by the end of the night.</p>
     <div class="caps go">Scroll to raise the curtain</div>
@@ -673,39 +702,84 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 </div></div>
 </section>
 
-<!-- 07 -->
+<!-- 05 THE BINDER -->
+<section class="scene tb" style="--len:4.2" data-reveal="x">
+<div class="pin"><div class="rings"></div><div class="clip" id="tbClip" style="background:#0d0d0d">
+  <div class="tb-glow"></div>
+  <div class="ghost-num par" aria-hidden="true" style="left:26vw;top:-6vh;--py:50vh">05</div>
+  <div class="cols">
+    <div class="copy">
+      <div class="caps amber rise" style="--i:0">Track 05 · Help yourself</div>
+      <h2 class="huge rise" style="--i:1">The Binder</h2>
+      <p class="rise" style="--i:2">Remember the family binder, the one with the vet's number and the takeout menus and at least one permission slip you forgot to sign? I'm putting the finishing touches on one for the life we've got now, with a tab for everything you're holding together and the exact words to ask AI for a hand.</p>
+      <!-- When the Binder is ready: swap this span for <a class="btn amberbg" href="binder/">Open the Binder</a>, and make the #bind div below an <a href="binder/"> -->
+      <div class="row"><span class="btn soon-tag">Coming soon</span></div>
+    </div>
+    <div class="bind-wrap">
+      <div class="bind" id="bind" role="img" aria-label="A leather family binder with ten colored tabs"><span class="bk"></span><span class="tt" id="bindTabs"></span><span class="pp"></span><span class="cv"><b>The Binder</b><span>For everybody you take care of, including you.</span><u></u></span></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- 06 ABOUT ME -->
 <section class="scene" style="--len:4.3" data-reveal="iris" data-origin="dock">
 <div class="pin"><div class="rings"></div><div class="clip">
   <div class="glow" style="background:radial-gradient(60vw 60vh at 85% 75%,rgba(60,127,114,.26),transparent 70%)"></div>
-  <div class="ghost-num par" aria-hidden="true" style="right:-2vw;top:2vh;--py:-44vh">07</div>
+  <div class="ghost-num par" aria-hidden="true" style="right:-2vw;top:2vh;--py:-44vh">06</div>
   <div class="about">
-    <div class="caps amber rise" style="--i:0;position:relative">Track 07 · About me</div>
+    <div class="caps amber rise" style="--i:0;position:relative">Track 06 · About me</div>
     <h2 class="manifesto" id="manifesto">You are not behind. Nobody handed you the manual. That's what I'm for.</h2>
     <div class="bio rise" style="--i:3;position:relative">
       <div>
-        <h3>I'm not a tech bro. I'm your sharpest friend with coffee.</h3>
-        <p>I'm Marisa Wilson. I spent twenty-plus years in content marketing and digital design, including at HP, where I helped bring 75 country websites under one brand. I've learned every new wave of technology by getting my hands on it, and I'm doing the same thing with AI now. I write about it for Gen X, and I help companies put it to work at wordPower.</p>
-        <div class="row"><a class="btn ghost" href="https://www.linkedin.com/in/marisawilson/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+        <p>I'm Marisa Wilson, and in 2026 I had AI plan a March Madness trip, rebuild Lemonade Stand with my son and help furnish an office, where one of my three AI agents roasted me for my trouble. Before that I spent twenty-plus years in content marketing and digital design, including at HP, where I helped bring 75 country websites under one brand. I write about AI for Gen X, and I help companies put it to work at wordPower.</p>
+        <div class="row"><a class="btn ghost" href="https://www.linkedin.com/in/marisawilson/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="lablink" href="#built" data-go="6">See what I've built</a></div>
       </div>
     </div>
   </div>
 </div></div>
 </section>
 
-<!-- 08 -->
+<!-- 06, second half: WHAT I'VE BUILT. Part of the About track, so it has no number of its own in the track list. -->
+<section class="scene toy" style="--len:5.2" data-reveal="x">
+<div class="pin"><div class="rings"></div><div class="clip" id="toyClip" style="background:#0d0d0d">
+  <div class="tb-glow"></div>
+  <div class="ghost-num par" aria-hidden="true" style="left:26vw;top:-6vh;--py:50vh">06</div>
+  <div class="cols">
+    <div class="copy">
+      <div class="caps amber rise" style="--i:0">Track 06 · Still about me</div>
+      <h2 class="huge rise" style="--i:1">What I've Built</h2>
+      <p class="rise" style="--i:2">I learn AI by making things with it, so this is everything I've made so far, the useful ones and the ridiculous ones.</p>
+      <div class="tb-panel" aria-live="polite">
+        <div class="tb-name"><i></i><span id="tbName"></span></div>
+        <p id="tbDesc"></p>
+        <div class="row"><a class="btn amberbg" id="tbOpen" target="_blank" rel="noopener"></a><a class="lablink" href="lab.html">See my AI Lab</a></div>
+      </div>
+      <div class="tb-tabs rise" style="--i:4" id="tbTabs" role="tablist" aria-label="Projects on the cube"></div>
+    </div>
+    <div class="cube-wrap rise" style="--i:2">
+      <div class="cube-stage" id="cubeStage"><div class="cube" id="cube" aria-hidden="true"></div><div class="cube-shadow"></div></div>
+      <div class="cube-ctl"><button type="button" id="cubePrev" aria-label="Turn the cube to the previous side">&larr;</button><span class="caps">Spin it or tap it</span><button type="button" id="cubeNext" aria-label="Turn the cube to the next side">&rarr;</button></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- 07 COME FIND ME -->
 <section class="scene" style="--len:3.1" data-reveal="up">
 <div class="pin"><div class="rings"></div><div class="clip">
   <div class="portal">
     <div class="p-vinyl" id="pVinyl" aria-hidden="true"></div>
+    <div class="ghost-num par gn7" aria-hidden="true">07</div>
     <div id="pRings" aria-hidden="true"></div>
     <div class="p-photo" id="pPhoto" role="img" aria-label="Marisa Wilson"></div>
   </div>
   <div class="outro">
-    <div class="caps amber rise" style="--i:0;position:relative">Track 08 · Connect</div>
-    <h2 class="rise" style="--i:1">Come<br>find me.</h2>
-    <p class="rise" style="--i:2">The daily experiments are on Instagram. For workshops, speaking and everything else, send me an email and a real person holding a coffee mug will answer it.</p>
-    <div class="row rise" style="--i:3"><a class="btn amberbg" href="mailto:aigenx.podcast@gmail.com">Email me</a><a class="btn ghost" href="https://www.instagram.com/aigenx.podcast/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.linkedin.com/in/marisawilson/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@AIGenX.Podcast" target="_blank" rel="noopener">YouTube</a><a class="btn ghost" href="https://www.tiktok.com/@aigenx.podcast" target="_blank" rel="noopener">TikTok</a></div>
-    <small class="rise" style="--i:4">© 2026 Marisa Wilson · AI for GenX · <a href="https://www.aiforgenxpodcast.com/lab.html" target="_blank" rel="noopener" style="color:var(--brand-amber)">My AI Lab</a></small>
+    <div class="caps amber rise" style="--i:0;position:relative">Track 07 · Last song</div>
+    <h2 class="rise" style="--i:1">Come <br>find me.</h2>
+    <p class="rise" style="--i:2">The essays land on Substack and the smaller experiments end up on Instagram. If you want me for a workshop or a talk, <a href="mailto:aigenx.podcast@gmail.com">email me</a> and I'll write back, usually with a coffee in my other hand.</p>
+    <div class="row rise" style="--i:3"><a class="btn amberbg" href="mailto:aigenx.podcast@gmail.com">Email me</a><a class="btn ghost" href="https://aigenx.substack.com/" target="_blank" rel="noopener">Substack</a><a class="btn ghost" href="https://www.instagram.com/aigenx.podcast/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.youtube.com/@AIGenX.Podcast" target="_blank" rel="noopener">YouTube</a><a class="btn ghost" href="https://www.linkedin.com/in/marisawilson/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://www.tiktok.com/@aigenx.podcast" target="_blank" rel="noopener">TikTok</a></div>
+    <small class="rise" style="--i:4">© <span id="yr">2027</span> Marisa Wilson · AI for GenX · <a href="https://www.aiforgenxpodcast.com/lab.html" target="_blank" rel="noopener" style="color:var(--brand-amber)">My AI Lab</a></small>
   </div>
 </div></div>
 </section>
@@ -714,7 +788,9 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 
 <script>
 (function () {
-  var TITLES = ['Pull Up a Chair', 'Ask Darlene', 'Substack Articles', 'Watch & Listen', 'The Toolbox', 'AI Salons', 'About Me', 'Come Find Me'];
+  var TITLES = ['Pull Up a Chair', 'My Writing', 'My Podcast', 'AI Salons', 'The Binder', 'About Me', 'Come Find Me'];
+  // Scenes on the page, and which track each belongs to. About Me has two: the story, then What I've Built (scene 6).
+  var TRACK = [0, 1, 2, 3, 4, 5, 5, 6], SCENE = TITLES.map(function (t, i) { return TRACK.indexOf(i); });
   var C = { teal: '#3C7F72', rust: '#992800', ro: '#D34A23', amber: '#FFAF00' };
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -722,15 +798,22 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
   var scenes = [].map.call(document.querySelectorAll('.scene'), function (el) {
     return { el: el, pin: el.querySelector('.pin'), clip: el.querySelector('.clip'), rings: el.querySelector('.rings'), type: el.dataset.reveal, origin: el.dataset.origin };
   });
-  var N = scenes.length;
+  $('yr').textContent = Math.max(2027, new Date().getFullYear());
+  var N = scenes.length, X = 0, F = 0, svhEl = $('svh'), outro = document.querySelector('.outro'), portalEl = document.querySelector('.portal');
+  // V is the layout height (toolbar showing), F the full painted height (toolbar tucked away).
+  function heights() {
+    V = svhEl.offsetHeight; X = Math.max(0, scenes[0].pin.offsetHeight - V); F = V + X;
+    root.classList.toggle('short', V <= 760); root.classList.toggle('tiny', V <= 640);
+    if (window.innerWidth >= 900) { portalEl.style.removeProperty('--pw'); return; }
+    // The portrait gets whatever room is left under the buttons, so the two can never collide.
+    var end = 0; [].forEach.call(outro.children, function (el) { if (el.offsetHeight) end = Math.max(end, el.offsetTop + el.offsetHeight); });
+    portalEl.style.setProperty('--pw', Math.max(90, Math.min(window.innerWidth * .7, V - 92 - 18 - end)) + 'px');
+  }
   var deck = $('deck'), platter = $('platter'), heroCopy = $('heroCopy'), dock = $('dock'), miniDisc = $('miniDisc');
-  var progress = $('progress'), npTitle = $('npTitle'), typed = $('typed');
-  var draft = $('draft'), hintx = $('hintx'), meCaret = $('meCaret'), msgMe = $('msgMe'), msgHer = $('msgHer'), greet = $('greet');
+  var progress = $('progress'), npTitle = $('npTitle');
   var pVinyl = $('pVinyl'), pRings = $('pRings'), pPhoto = $('pPhoto');
   var reelL = $('reelL'), reelR = $('reelR'), menu = $('menu'), menuBtn = $('menuBtn');
   var theatre = $('theatre'), show = $('show');
-  var QUOTE = $('typedFull').textContent, ASK = $('askFull').textContent;
-  msgMe.textContent = ASK;
   var vw = 0, V = 0, W = 20, maxScroll = 1, sm = 0, active = -1, hero = {}, dockPt = { x: 0, y: 0 };
 
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -740,11 +823,11 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 
   // Track titles printed on the vinyl, fanned out from the label.
   (function () {
-    var box = $('spokes'), total = 16;
+    var box = $('spokes'), total = TITLES.length * 2;
     for (var k = 0; k < total; k++) {
       var s = document.createElement('span');
       s.className = 'spoke';
-      s.textContent = TITLES[k % 8];
+      s.textContent = TITLES[k % TITLES.length];
       s.style.setProperty('--a', (k * 360 / total) + 'deg');
       box.appendChild(s);
     }
@@ -770,7 +853,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     var list = $('menuList');
     TITLES.forEach(function (t, i) {
       var li = document.createElement('li'), b = document.createElement('button');
-      b.className = 'mi'; b.dataset.go = i;
+      b.className = 'mi'; b.dataset.go = SCENE[i];
       b.innerHTML = '<span class="caps">' + ('0' + (i + 1)).slice(-2) + '</span><b></b>';
       b.querySelector('b').textContent = t;
       li.appendChild(b); list.appendChild(li);
@@ -784,11 +867,11 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     if (quiet) return;
     if (on) { (menuItems[Math.max(active, 0)] || menuItems[0]).focus(); } else { menuBtn.focus(); }
   }
-  // Where a jump lands: far enough in that the cube is solved and the About headline is lit, not mid-entrance.
+  // Where a jump lands: far enough in that the Binder has landed and the About headline is lit, not mid-entrance.
   function landing(i) {
     if (i === 0) return 0;
     var s = scenes[i], n = scenes[i + 1];
-    return s.top + V * (i === 4 ? 2.3 : 1) + (i === 6 ? (n.top - s.top - V) * .8 : 0);
+    return s.top + V * (i === 4 ? 1.9 : i === 6 ? 2.3 : 1) + (i === 5 ? (n.top - s.top - V) * .8 : 0);
   }
   function go(i) {
     openMenu(false, true);
@@ -824,9 +907,24 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     show.classList.toggle('on', tk > .02);
   }
 
-  // The Toolbox: a puzzle cube that sorts itself out as it arrives, then turns to show one tool at a time.
+  // The Binder: it drops onto the desk, the tabs slide out one by one, and the cover lifts a little.
+  var tbClip = $('tbClip'), bindTabs = $('bindTabs');
+  var BT = ['#FFAF00', '#3C7F72', '#D34A23', '#FDD476', '#6D9E8F', '#ED8042', '#EFE2DD', '#55504c', '#992800', '#C86701'].map(function (c) {
+    var i = document.createElement('i'); i.style.setProperty('--c', c); i.style.setProperty('--k', 0); bindTabs.appendChild(i); return i;
+  });
+  function binder(p) {
+    tbClip.style.setProperty('--bp', ease(seg(p, 0, .55)).toFixed(4));
+    BT.forEach(function (b, i) { b.style.setProperty('--k', ease(seg(p, .45 + i * .03, .62 + i * .03)).toFixed(3)); });
+    tbClip.style.setProperty('--bo', ease(seg(p, .8, 1)).toFixed(3));
+  }
+  function toolbox() {
+    var t = (sm - scenes[4].top) / V;
+    binder(seg(t, .3, 1.7));
+    tbClip.style.setProperty('--sv', seg(t, 1, 1.3).toFixed(3));
+  }
+  // What I've Built: a puzzle cube that sorts itself out as it arrives, then turns to show one project at a time.
   var SITE = 'https://www.aiforgenxpodcast.com/';
-  // Same names, descriptions and links as the cards on lab.html. Add a tool here and the cube picks it up.
+  // Add a project here and the cube picks it up.
   var TB = [
     { n: "Ask Darlene", c: C.teal, cta: 'Open Ask Darlene', href: 'https://darlene.aiforgenxpodcast.com/', d: "You know what you want AI to do, you just don't know how to ask. Darlene helps you shape the words so the robot gets it the first time. Free, no signup." },
     { n: "The Model Map", c: C.amber, cta: 'Open the Model Map', href: SITE + 'model-map/', d: "ChatGPT, Claude, Gemini, and the strangely named engines inside them, translated into plain English. Prices, free tiers, and which ones you could actually own. Tap a row, pop the hood." },
@@ -837,28 +935,39 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     { n: "Finn's Racing Casino", c: '#ED8042', cta: 'Play the game', href: SITE + 'finn-game/index.html', d: "My nephew Finn had a blast working with Claude to build this one. He designed the whole revenge story and picked the racecar theme himself. Go easy on Duke Sterling." }
   ];
   var CPAL = [C.teal, C.amber, C.ro, '#EFE2DD', C.rust, '#6D9E8F'], faceC = CPAL.slice(), faceB = [];
-  var cube = $('cube'), cubeStage = $('cubeStage'), tbClip = $('tbClip'), tbName = $('tbName'), tbDesc = $('tbDesc'), tbOpen = $('tbOpen'), tbTabs = $('tbTabs');
-  var cubeK = 0, tool = 0, cubeP = 0, cubeSpin = 0, cubeScale = 1, dragDeg = 0, dragging = false, cubeSolved = false, cubeTx = '', cubeKey = -1;
-  var stickers = [];
-  ['rotateY(0deg)', 'rotateY(90deg)', 'rotateY(180deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'].forEach(function (rot, f) {
-    var face = document.createElement('div');
-    face.className = 'cf';
-    face.style.transform = rot + ' translateZ(calc(var(--S) / 2))';
-    for (var q = 0; q < 9; q++) { var st = document.createElement('span'); face.appendChild(st); stickers.push(st); }
-    if (f < 4) { var lab = document.createElement('b'); face.appendChild(lab); faceB.push(lab); }
-    cube.appendChild(face);
+  var cube = $('cube'), cubeStage = $('cubeStage'), toyClip = $('toyClip'), tbName = $('tbName'), tbDesc = $('tbDesc'), tbOpen = $('tbOpen'), tbTabs = $('tbTabs');
+  var cubeK = 0, tool = 0, cubeP = 0, cubeScale = 1, dragDeg = 0, dragging = false, cubeSolved = false, cubeTx = '', cubeKey = -1;
+  var stickers = [], rows = [0, 1, 2].map(function (i) {
+    var el = document.createElement('div');
+    el.className = 'lay'; el.style.top = 'calc(var(--S) * ' + i + ' / 3)';
+    function side(cls, tx, n, f) {
+      var d = document.createElement('div'); d.className = cls; d.style.transform = tx;
+      for (var q = 0; q < n; q++) { var st = document.createElement('span'); d.appendChild(st); stickers.push({ el: st, f: f, j: f * 9 + (n === 3 ? i * 3 : 0) + q }); }
+      el.appendChild(d); return d;
+    }
+    for (var f = 0; f < 4; f++) {
+      // The middle row carries the project's name on one wide tile. It sits a hair proud so its edges stay clean.
+      var d = side('cf', 'rotateY(' + f * 90 + 'deg) translateZ(calc(var(--S) / 2' + (i === 1 ? ' + 1px' : '') + '))', 3, f);
+      if (i === 1) { var lab = document.createElement('b'); d.appendChild(lab); faceB.push(lab); }
+    }
+    side('cap', 'rotateX(90deg) translateZ(calc(var(--S) / 6))', i ? 0 : 9, 4);
+    side('cap', 'rotateX(-90deg) translateZ(calc(var(--S) / 6))', 0, 5);
+    cube.appendChild(el);
+    // a: angle, v: speed, to: where it is headed, wait: ms before it follows the row ahead of it
+    return { el: el, a: 0, v: 0, to: 0, wait: 0 };
   });
+  var lead = 0, spin = [0, 0, 0], touched = false, busy = false, lastT = 0, restT = 0;
   var tabs = TB.map(function (t, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tb-tab'; b.setAttribute('role', 'tab');
     b.innerHTML = '<i></i><span></span>'; b.querySelector('span').textContent = t.n; b.style.setProperty('--tc', t.c);
-    b.addEventListener('click', function () { if (i !== tool) turn(i === mod(tool - 1, TB.length) ? -1 : 1, i); });
+    b.addEventListener('click', function () { jump(i); });
     tbTabs.appendChild(b); return b;
   });
   function mod(a, n) { return ((a % n) + n) % n; }
-  // Four sides, more tools than that: the sides around the current one are relabelled as the cube turns.
-  function dressCube() {
-    for (var o = -1; o < 3; o++) { var f = mod(cubeK + o, 4), t = TB[mod(tool + o, TB.length)]; faceB[f].textContent = t.n; faceC[f] = t.c; }
+  // Four sides, more tools than that: relabel only the sides you cannot see, unless the cube is at rest.
+  function dressCube(sides) {
+    (sides || [-1, 0, 1, 2]).forEach(function (o) { var f = mod(cubeK + o, 4), t = TB[mod(tool + o, TB.length)]; faceB[f].textContent = t.n; faceB[f].style.setProperty('--fcol', t.c); faceB[f].style.setProperty('--ink', t.c === C.teal || t.c === C.ro ? '#fff' : '#191412'); faceC[f] = t.c; });
     cubeKey = -1; cubePaint(cubeP);
   }
   function cubePaint(p) {
@@ -867,49 +976,98 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     if (key === cubeKey) return;
     cubeKey = key;
     var step = Math.floor(p * 16);
-    stickers.forEach(function (el, j) {
+    stickers.forEach(function (s) {
+      var j = s.j;
       var settle = j % 9 === 4 ? .06 : .16 + .8 * hash(j, 5);
-      el.style.setProperty('--c', p >= settle ? faceC[Math.floor(j / 9)] : CPAL[Math.floor(hash(j, step + 3) * 6) % 6]);
+      s.el.style.setProperty('--c', p >= settle ? faceC[s.f] : CPAL[Math.floor(hash(j, step + 3) * 6) % 6]);
     });
   }
   function setCube() {
-    var tx = 'rotateX(-22deg) rotateY(' + (-27 - cubeK * 90 + cubeSpin + dragDeg).toFixed(1) + 'deg) scale(' + cubeScale.toFixed(3) + ')';
+    var fast = Math.min(1, Math.max(Math.abs(rows[0].v), Math.abs(rows[1].v), Math.abs(rows[2].v)) / 700);
+    var idle = !touched && cubeSolved && !busy ? Math.max(0, Math.sin((lastT - restT) / 1000 * 1.3 - 2.2) - .82) / .18 : 0;
+    var tx = 'rotateX(' + (-22 + fast * 5).toFixed(2) + 'deg) rotateY(-27deg) scale(' + (cubeScale * (1 + fast * .06)).toFixed(3) + ')';
     if (tx !== cubeTx) { cubeTx = tx; cube.style.transform = tx; }
+    rows.forEach(function (w, i) {
+      // The rows part a little while they are moving, and the top one twitches now and then so you know it turns.
+      var k = 'translateY(' + ((i - 1) * fast * 9).toFixed(2) + '%) rotateY(' + (w.a + spin[i] - (i ? 0 : idle * 16)).toFixed(2) + 'deg)';
+      if (k !== w.k) { w.k = k; w.el.style.transform = k; }
+    });
+  }
+  function aim(gap) { rows.forEach(function (w, i) { w.to = -cubeK * 90 + dragDeg; w.wait = Math.abs(i - lead) * gap; }); if (reduce) { rows.forEach(function (w) { w.a = w.to; w.v = 0; }); dressCube(); } busy = true; }
+  // Each row is a weight on a spring, so they catch up with each other and settle with a click.
+  function spring(now) {
+    var dt = Math.min(.034, (now - lastT) / 1000 || .016); lastT = now;
+    if (!busy) return;
+    var still = true;
+    rows.forEach(function (w, i) {
+      if (w.wait > 0) { w.wait -= dt * 1000; still = false; return; }
+      var hold = dragging && i === lead, k = hold ? 900 : dragging ? 150 : 170, c = hold ? 58 : dragging ? 19 : 17;
+      for (var n = 0; n < 4; n++) { w.v += ((w.to - w.a) * k - w.v * c) * dt / 4; w.a += w.v * dt / 4; }
+      if (Math.abs(w.to - w.a) > .05 || Math.abs(w.v) > 1) still = false; else { w.a = w.to; w.v = 0; }
+    });
+    if (still && !dragging) { busy = false; restT = now; dressCube(); }
   }
   function setFace() {
     var i = tool, t = TB[i];
     tbName.textContent = t.n; tbDesc.textContent = t.d; tbOpen.textContent = t.cta;
-    tbClip.style.setProperty('--fc', t.c);
+    toyClip.style.setProperty('--fc', t.c);
     tbOpen.href = t.href;
     tabs.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
   }
-  function turn(d, to) { cubeK += d; tool = to === undefined ? mod(tool + d, TB.length) : to; dressCube(); setFace(); setCube(); if (!cubeSolved) go(4); }
-  $('cubePrev').addEventListener('click', function () { turn(-1); });
-  $('cubeNext').addEventListener('click', function () { turn(1); });
+  function turn(d, to) {
+    cubeK += d; tool = to === undefined ? mod(tool + d, TB.length) : to;
+    if (d) dressCube([0, 1]);
+    setFace(); aim(95); setCube(); if (!cubeSolved) go(6);
+  }
+  // A tap throws the rows in opposite directions and lands on a tool you were not looking at.
+  function surprise() {
+    if (rows.some(function (w) { return w.wait > 0 || Math.abs(w.v) > 300; })) return;
+    var to; do { to = Math.floor(Math.random() * TB.length); } while (to === tool);
+    rows[0].a += 360; rows[2].a -= 360; lead = 1;
+    turn(2, to);
+  }
+  function jump(i) { if (i === tool) return; touched = true; lead = 0; turn(i === mod(tool - 1, TB.length) ? -1 : i === mod(tool + 1, TB.length) ? 1 : 2, i); }
+  $('cubePrev').addEventListener('click', function () { touched = true; lead = 2; turn(-1); });
+  $('cubeNext').addEventListener('click', function () { touched = true; lead = 0; turn(1); });
   (function () {
-    var x0 = 0;
+    var x0 = 0, t0 = 0, px = 0, pt = 0, flick = 0;
     cubeStage.addEventListener('pointerdown', function (e) {
-      if (!cubeSolved) return;
-      dragging = true; x0 = e.clientX; cube.classList.remove('free'); cubeStage.classList.add('drag');
+      if (!cubeSolved || dragging || (e.pointerType === 'mouse' && e.button)) return;
+      var b = cubeStage.getBoundingClientRect();
+      // The row under your finger leads; the others get dragged along behind it.
+      lead = Math.max(0, Math.min(2, Math.floor(((e.clientY - b.top) / b.height - .14) / .72 * 3)));
+      dragging = touched = true; x0 = px = e.clientX; t0 = pt = e.timeStamp; flick = 0; cubeStage.classList.add('drag');
+      if (!busy) dressCube();
       try { cubeStage.setPointerCapture(e.pointerId); } catch (err) {}
     });
-    cubeStage.addEventListener('pointermove', function (e) { if (!dragging) return; dragDeg = (e.clientX - x0) * .5; setCube(); });
-    function end() {
+    cubeStage.addEventListener('pointermove', function (e) {
       if (!dragging) return;
-      dragging = false; cubeStage.classList.remove('drag'); cube.classList.add('free');
-      var n = Math.abs(dragDeg) > 20 ? Math.max(1, Math.round(Math.abs(dragDeg) / 90)) * (dragDeg > 0 ? -1 : 1) : 0;
-      dragDeg = 0; turn(n);
+      if (e.timeStamp > pt) flick = .6 * flick + .4 * (e.clientX - px) / (e.timeStamp - pt);
+      px = e.clientX; pt = e.timeStamp;
+      dragDeg = Math.max(-170, Math.min(170, (e.clientX - x0) * .7)); aim(0); setCube();
+    });
+    function end(e) {
+      if (!dragging) return;
+      dragging = false; cubeStage.classList.remove('drag');
+      var moved = Math.abs(px - x0), far = dragDeg; dragDeg = 0;
+      if (e.type === 'pointercancel') { aim(0); return; }
+      if (moved < 7 && e.timeStamp - t0 < 400) { surprise(); return; }
+      if (e.timeStamp - pt > 90) flick = 0;
+      var n = Math.abs(far) > 24 ? Math.max(1, Math.round(Math.abs(far) / 90)) : Math.abs(flick) > .35 ? 1 : 0;
+      turn(n * ((Math.abs(far) > 24 ? far : flick) > 0 ? -1 : 1));
     }
     cubeStage.addEventListener('pointerup', end);
     cubeStage.addEventListener('pointercancel', end);
   })();
-  function toolbox() {
-    var t = (sm - scenes[4].top) / V, p = seg(t, .3, 2.05);
+  function toybox() {
+    var t = (sm - scenes[6].top) / V, p = seg(t, .3, 2.05);
     cubePaint(p);
-    tbClip.style.setProperty('--sv', seg(t, 2, 2.2).toFixed(3));
+    toyClip.style.setProperty('--sv', seg(t, 2, 2.2).toFixed(3));
     cubeSolved = p >= 1;
-    if (!dragging) cube.classList.toggle('free', cubeSolved);
-    cubeSpin = (1 - ease(p)) * -450; cubeScale = .72 + .28 * ease(seg(t, .2, 1.6));
+    // Arriving: the rows spin in from different directions and click home one after another.
+    [-540, 450, -720].forEach(function (from, i) { spin[i] = from * (1 - ease(seg(p, 0, .72 + i * .14))); });
+    cubeScale = .72 + .28 * ease(seg(t, .2, 1.6));
+    spring(performance.now());
     setCube();
   }
   // Hold the panel at the height of the longest description so nothing jumps as the cube turns.
@@ -919,10 +1077,12 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     for (tool = 0; tool < TB.length; tool++) { setFace(); max = Math.max(max, panel.offsetHeight); }
     tool = now; setFace(); panel.style.minHeight = max + 'px';
   }
+  heights();
   dressCube(); sizePanel(); setCube();
+  window.addEventListener('resize', heights);
   window.addEventListener('resize', sizePanel);
   window.addEventListener('load', sizePanel);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePanel);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { heights(); sizePanel(); });
 
   // Substack Articles: the composition book slides to the middle, the cover flips open, and the page writes itself.
   var nb = $('nb'), nbCover = $('nbCover'), fnCopy = $('fnCopy'), NB = { x0: 0, y0: 0, x1: 0, y1: 0, s0: 1 }, hwTotal = 0;
@@ -932,12 +1092,13 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     el.textContent = ''; el.appendChild(g); el.appendChild(l);
     return { el: el, g: g, l: l, full: full, at: 0, k: -1 };
   });
-  var hwT = 0;
+  var hwT = 0, nbInk = document.querySelector('.nb-ink'), spInk = document.querySelector('.sp-ink');
   function hwLayout() { hwTotal = 0; HW.forEach(function (h) { h.at = hwTotal; hwTotal += h.full.length + 6; h.k = -1; }); }
   hwLayout();
   function handwrite(t) {
     hwT = t;
     var n = t * hwTotal;
+    nbInk.classList.toggle('wet', t < 1);
     HW.forEach(function (h) { var k = Math.max(0, Math.min(h.full.length, Math.round(n - h.at))); if (h.k !== k) { h.k = k; h.l.textContent = h.full.slice(0, k); } });
   }
   // The page keeps itself current: ask this site for the three newest Substack posts and rewrite the entries.
@@ -949,7 +1110,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     var next = rows.map(function (a, i) {
       var p = posts[i] || {}, d = new Date(p.date), t = String(p.title || '').replace(/\s+/g, ' ').trim();
       if (!t || isNaN(d) || !/^https:\/\/aigenx\.substack\.com\/p\/[\w-]+$/.test(p.url)) return null;
-      if (t.length > 96) t = t.slice(0, 93).replace(/\s+\S*$/, '') + '...';
+      if (t.length > 72) t = t.slice(0, 69).replace(/\s+\S*$/, '') + '...';
       return { url: p.url, t: t, d: MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + (i === 0 ? ' · the latest' : '') };
     });
     if (next.indexOf(null) > -1) return;
@@ -960,25 +1121,53 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
   if (window.fetch && /^https?:$/.test(location.protocol)) {
     fetch('/api/posts').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { setNotes(j.posts); }).catch(function () {});
   }
-  function notebook(sl) {
+  // The spiral notebook waits beside the composition book, steps aside while that opens, then comes forward and flips.
+  var sp = $('sp'), spCover = $('spCover'), spPage = $('spPage'), SP = { x0: 0, y0: 0, x1: 0, y1: 0, s0: .5 }, swTotal = 0, direct = false;
+  var SW = [].map.call(document.querySelectorAll('.sw'), function (el) {
+    var h = { full: el.textContent, at: swTotal, k: -1, l: document.createElement('span'), g: document.createElement('span') };
+    swTotal += h.full.length; el.textContent = ''; el.classList.add('hw');
+    h.g.className = 'g'; h.g.textContent = h.full; h.l.className = 'l'; h.l.setAttribute('aria-hidden', 'true');
+    el.appendChild(h.g); el.appendChild(h.l); return h;
+  });
+  function spiral(sl) {
+    var away = ease(seg(sl, .02, .13)), back = ease(seg(sl, .6, .74)), n = seg(sl, .8, .94) * swTotal, o = ease(seg(sl, .72, .86));
+    var x = back ? SP.x1 : SP.x0, y = back ? lerp(V + 60, SP.y1, back) : lerp(SP.y0, V + 60, away);
+    // Asked for by name, it comes straight forward instead of stepping aside for the essays first.
+    if (direct && sl >= .86) direct = false;
+    var d = ease(seg(sl, 0, .72)), size = back ? 1 : SP.s0, tilt = back ? lerp(14, 3, back) : -9;
+    if (direct) { x = lerp(SP.x0, SP.x1, d); y = lerp(SP.y0, SP.y1, d); size = lerp(SP.s0, 1, d); tilt = lerp(-9, 3, d); }
+    sp.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + size.toFixed(3) + ') rotate(' + tilt.toFixed(2) + 'deg)';
+    sp.style.setProperty('--o', o.toFixed(4));
+    spCover.style.zIndex = o > .762 ? -1 : 1; spCover.tabIndex = o > .5 ? -1 : 0; spCover.style.pointerEvents = o > .02 ? 'none' : ''; spPage.style.visibility = o > .02 ? 'visible' : 'hidden';
+    spInk.classList.toggle('wet', n < swTotal);
+    SW.forEach(function (h) { var k = Math.max(0, Math.min(h.full.length, Math.round(n - h.at))); if (h.k !== k) { h.k = k; h.l.textContent = h.full.slice(0, k); } });
+    return back;
+  }
+  // Tapping a book, or its name in the text, scrolls to the point where that book is open.
+  function openTo(f, el) {
+    if (reduce) { el.scrollIntoView({ block: 'center' }); return; }
+    var a = scenes[1].top + V, b = scenes[2].top;
+    window.scrollTo({ top: a + (b - a) * f, behavior: 'smooth' });
+  }
+  function openBook() { direct = false; openTo(.58, nb); }
+  function openPad() { direct = !reduce; openTo(.96, sp); }
+  nbCover.addEventListener('click', function () { if (nb.classList.contains('shut')) openBook(); });
+  $('openBook').addEventListener('click', openBook);
+  $('openPad').addEventListener('click', openPad);
+  spCover.addEventListener('click', openPad);
+  ['wheel', 'touchmove'].forEach(function (n) { window.addEventListener(n, function () { direct = false; }, { passive: true }); });
+  function notebook(all) {
+    var back = spiral(all), sl = clamp(all * 1.6);
+    nb.classList.toggle('shut', sl < .06);
     var o = ease(seg(sl, .06, .46)), f = ease(seg(sl, .12, .5)), fade = 1 - seg(sl, .05, .2);
-    nb.style.transform = 'translate3d(' + lerp(NB.x0, NB.x1, o).toFixed(1) + 'px,' + lerp(NB.y0, NB.y1, o).toFixed(1) + 'px,0) scale(' + lerp(NB.s0, 1, o).toFixed(4) + ') rotate(' + lerp(-4, 0, o).toFixed(2) + 'deg)';
+    nb.style.transform = 'translate3d(' + lerp(lerp(NB.x0, NB.x1, o), NB.x2, back).toFixed(1) + 'px,' + lerp(NB.y0, NB.y1, o).toFixed(1) + 'px,0) scale(' + lerp(NB.s0, 1, o).toFixed(4) + ') rotate(' + lerp(-4, 0, o).toFixed(2) + 'deg)';
     nbCover.style.transform = 'rotateY(' + (-180 * f).toFixed(2) + 'deg)';
     nb.style.setProperty('--o', f.toFixed(3));
     nb.style.setProperty('--sh', (Math.sin(f * Math.PI) * .55).toFixed(3));
     fnCopy.style.opacity = fade.toFixed(3);
     fnCopy.style.pointerEvents = fade < .5 ? 'none' : '';
+    nb.style.filter = back ? 'brightness(' + lerp(1, NB.dim, back).toFixed(3) + ')' : '';
     handwrite(seg(sl, .4, .9));
-  }
-  function darlene(sl) {
-    var a = clamp(sl / .36), sent = sl > .42;
-    draft.textContent = sent ? '' : ASK.slice(0, Math.round(a * ASK.length));
-    hintx.style.display = (sent || a === 0) ? 'inline' : 'none';
-    meCaret.style.display = sent ? 'none' : 'inline-block';
-    greet.classList.toggle('off', sent);
-    msgMe.classList.toggle('on', sent);
-    msgHer.classList.toggle('on', sl > .5);
-    typed.textContent = QUOTE.slice(0, Math.round(clamp((sl - .55) / .38) * QUOTE.length));
   }
 
   function setActive(i) {
@@ -991,8 +1180,8 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
   // The needle: pick it up, carry it across the record, let go over a track and it plays.
   // The arm swings about its base, so each track is a slice of that swing, from the outer groove inwards.
   var ARM = { rest: -26, now: -26, held: null, off: 0, spin: 0, play: false };
-  var IN = -4, STEP = 5.2, spokes = [].slice.call(document.querySelectorAll('.spoke')), grab = $('grab'), cue = $('cue');
-  function trackAt(deg) { var k = Math.floor((deg - IN) / STEP); return k < 0 ? -1 : Math.min(7, k); }
+  var IN = -4, STEP = 41.6 / TITLES.length, spokes = [].slice.call(document.querySelectorAll('.spoke')), grab = $('grab'), cue = $('cue');
+  function trackAt(deg) { var k = Math.floor((deg - IN) / STEP); return k < 0 ? -1 : Math.min(TITLES.length - 1, k); }
   function setArm(deg) { ARM.now = deg; deck.style.setProperty('--arm', deg.toFixed(2) + 'deg'); }
   (function () {
     var a0 = 0, d0 = 0, x0 = 0, y0 = 0, down = false, moved = false, track = -1, timer = 0;
@@ -1003,7 +1192,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     function show(k) {
       track = k;
       deck.classList.toggle('on', k > -1); deck.classList.toggle('say', k > -1);
-      spokes.forEach(function (s, j) { s.classList.toggle('hot', j % 8 === k); });
+      spokes.forEach(function (s, j) { s.classList.toggle('hot', j % TITLES.length === k); });
       if (k < 0) return;
       cue.textContent = ('0' + (k + 1)).slice(-2) + ' \u00b7 ' + TITLES[k];
       var mid = IN + (k + .5) * STEP;
@@ -1026,7 +1215,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       if (!down) return;
       if (!moved && Math.hypot(e.clientX - x0, e.clientY - y0) < 5) return;
       if (!moved) { moved = true; deck.classList.add('used'); }
-      ARM.held = Math.max(-30, Math.min(IN + 8 * STEP, d0 + angle(e) - a0));
+      ARM.held = Math.max(-30, Math.min(IN + TITLES.length * STEP, d0 + angle(e) - a0));
       setArm(ARM.held);
       var k = trackAt(ARM.held);
       if (k !== track) show(k);
@@ -1038,17 +1227,17 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       if (track < 0 || e.type !== 'pointerup') { letGo(); return; }
       var to = track;
       ARM.held = IN + (to + .5) * STEP; setArm(ARM.held); ARM.play = true;
-      timer = setTimeout(function () { go(to); timer = setTimeout(letGo, to ? 1600 : 500); }, reduce ? 150 : 750);
+      timer = setTimeout(function () { go(SCENE[to]); timer = setTimeout(letGo, to ? 1600 : 500); }, reduce ? 150 : 750);
     }
     grab.addEventListener('pointerup', end);
     grab.addEventListener('pointercancel', end);
   })();
 
   // Older pages link to the homepage as #darlene, #read and so on: land those on the right track.
-  var HASH = { darlene: 1, read: 2, watch: 3, lab: 4, toolbox: 4, salons: 5, salon: 5, about: 6, connect: 7 }[location.hash.slice(1)] || 0;
+  var HASH = { read: 1, writing: 1, watch: 2, podcast: 2, salons: 3, salon: 3, binder: 4, about: 5, built: 6, darlene: 6, lab: 6, toolbox: 6, toys: 6, games: 6, connect: 7 }[location.hash.slice(1)] || 0;
   if (reduce) {
     root.classList.add('rm');
-    darlene(1); portal(1); handwrite(1); cubePaint(1); cubeSolved = true;
+    portal(1); handwrite(1); SW.forEach(function (h) { h.l.textContent = h.full; }); binder(1); cubePaint(1); cubeSolved = true;
     words.forEach(function (w) { w.classList.add('lit'); });
     deck.style.cssText = 'left:72vw;top:50vh;--arm:6deg;--R:min(30vh,24vw)'; ARM.now = 6;
     if (HASH > 0) scenes[HASH].el.scrollIntoView();
@@ -1057,8 +1246,8 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
 
   function measure() {
     vw = window.innerWidth;
-    V = scenes[0].pin.offsetHeight;
-    scenes.forEach(function (s) { s.top = s.el.offsetTop; s.h = s.el.offsetHeight; });
+    heights();
+    scenes.forEach(function (s) { s.top = s.el.offsetTop; s.h = s.el.offsetHeight - X; });
     maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
     W = Math.max(12, Math.min(26, Math.min(vw, V) * .024));
     if (vw >= 900) {
@@ -1076,8 +1265,21 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       var top = fnCopy.offsetTop + fnCopy.offsetHeight + 16, room = V - 94 - top;
       NB.s0 = Math.max(.3, Math.min(.8, room / bh)); NB.x0 = (vw - bw) / 2; NB.y0 = top + room / 2 - bh / 2; NB.x1 = (vw - bw) / 2 + 10; NB.y1 = (V - bh) / 2 + 4;
     }
+    var wide = vw >= 900, sw = wide ? Math.min(bh * .58, vw * .27) : Math.min(vw * .74, V * .48), sh = sw * 1.36;
+    sp.style.setProperty('--sw', sw + 'px');
+    // sp scales about its middle, so every spot below is worked out from where that middle should be.
+    if (wide) {
+      SP.s0 = .56; NB.x2 = Math.min(NB.x1, vw * .64 - bw); NB.dim = 1;
+      SP.x0 = Math.max(vw * .5 + sw * SP.s0 * .58, NB.x0 + bw * .04) - sw / 2; SP.y0 = NB.y0 + bh * .8 - sh / 2;
+      SP.x1 = vw * .82 - sw / 2; SP.y1 = V * .52 - sh / 2;
+    } else {
+      var cw = bw * NB.s0, ch = bh * NB.s0;
+      SP.s0 = ch * .5 / sh; NB.x2 = NB.x1; NB.dim = .4;
+      SP.x0 = Math.max(12 + sw * SP.s0 * .6, vw / 2 - cw * .52) - sw / 2; SP.y0 = top + room / 2 + ch * .24 - sh / 2;
+      SP.x1 = (vw - sw) / 2; SP.y1 = V * .53 - sh / 2;
+    }
     var r = $('mini').getBoundingClientRect();
-    dockPt.x = r.left + r.width / 2; dockPt.y = V - (vw >= 900 ? 26 : 20) - r.height / 2;
+    dockPt.x = r.left + r.width / 2; dockPt.y = window.innerHeight - (vw >= 900 ? 26 : 20) - r.height / 2;
   }
 
   function reveal(s, e) {
@@ -1088,7 +1290,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
     var w = W, a, b;
     if (s.type === 'iris') {
       var o = s.origin === 'dock' ? dockPt : { x: vw / 2, y: V / 2 };
-      var rmax = Math.hypot(Math.max(o.x, vw - o.x), Math.max(o.y, V - o.y)) + 4 * W + 2;
+      var rmax = Math.hypot(Math.max(o.x, vw - o.x), Math.max(o.y, F - o.y)) + 4 * W + 2;
       var r = rmax * Math.pow(e, 1.7);
       w = W * Math.min(1, e * 9);
       s.clip.style.clipPath = 'circle(' + r + 'px at ' + o.x + 'px ' + o.y + 'px)';
@@ -1096,7 +1298,7 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
         C.amber + ' 0 ' + (r + w) + 'px,' + C.ro + ' ' + (r + w) + 'px ' + (r + 2 * w) + 'px,' +
         C.rust + ' ' + (r + 2 * w) + 'px ' + (r + 3 * w) + 'px,' + C.teal + ' ' + (r + 3 * w) + 'px ' + (r + 4 * w) + 'px,transparent ' + (r + 4 * w + 1) + 'px)';
     } else if (s.type === 'up') {
-      a = V - (V + 4 * w) * ease(e);
+      a = F - (F + 4 * w) * ease(e);
       s.clip.style.clipPath = 'inset(' + Math.max(0, a + 4 * w) + 'px 0 0 0)';
       s.rings.style.background = 'linear-gradient(to bottom,transparent ' + a + 'px,' + C.teal + ' ' + a + 'px ' + (a + w) + 'px,' +
         C.rust + ' ' + (a + w) + 'px ' + (a + 2 * w) + 'px,' + C.ro + ' ' + (a + 2 * w) + 'px ' + (a + 3 * w) + 'px,' +
@@ -1123,15 +1325,15 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       heroCopy.style.setProperty('--hy', (-h * hero.lift) + 'px');
       heroCopy.style.opacity = 1 - clamp((h - .3) / .4);
     },
-    darlene,
     notebook,
     function () { reelL.setAttribute('transform', 'rotate(' + (sm * .45) + ' 118 130)'); reelR.setAttribute('transform', 'rotate(' + (sm * .7) + ' 282 130)'); },
-    toolbox,
     salon,
+    toolbox,
     function (sl) {
       var n = Math.round(clamp(sl * 1.3) * words.length);
       words.forEach(function (w, i) { w.classList.toggle('lit', i < n); w.classList.toggle('hot', i >= words.length - 4 && i < n); });
     },
+    toybox,
     function () {
       pVinyl.style.transform = 'rotate(' + (sm * .08) + 'deg)';
       portal(clamp(((sm - scenes[7].top) / V - .7) / .95));
@@ -1158,8 +1360,8 @@ html.rm .bill{position:static;opacity:1;padding:0;order:0}
       reveal(s, e);
       if (custom[k]) custom[k](sl);
     }
-    setActive(cur);
-    dock.classList.toggle('show', sy > scenes[1].top + V * .6);
+    setActive(TRACK[cur]);
+    dock.classList.toggle('up', sy > scenes[1].top + V * .6);
     miniDisc.style.transform = 'rotate(' + (sm * .11) + 'deg)';
     progress.style.width = (sy / maxScroll * 100) + '%';
   }
