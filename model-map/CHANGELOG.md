@@ -7,6 +7,75 @@ Each entry below is what the board looked like on that date, so any older commit
 
 ---
 
+## v5 · December 31, 2026
+
+**Headline: the always-on helper stopped being a luxury item.**
+
+The frame this snapshot is written around: in October a helper that keeps working while you are away meant ChatGPT's $100 plan. Now Dots is on the $20 plan, Claude Duet is on the $20 plan, and Google and Meta give theirs away. Underneath that, nearly every company replaced its flagship in the quarter, and the free tiers got better engines (GPT-6 Luna on ChatGPT, Sonnet 5.6 on Claude).
+
+Board as of this snapshot:
+
+| Car | Flagship engine | Everyday engine | Notes | vs v4 |
+|---|---|---|---|---|
+| ChatGPT | GPT-6.3 Astra (Dec 11) | GPT-6 Luna (free chat), GPT-6.2 (paid chat) | Dots now on Plus. Skydive on Pro (Mac, Dec 14). GPT-Live-1.2 voice (Dec 18) | changed |
+| Claude | Opus 5.6 (Dec 21) | Sonnet 5.6 (Dec 21) | Fable 5.2 (Nov 9, $8 / $40), Haiku 5.5 (Oct 7). $200 Max renamed Ultra (Oct 30). Duet on Pro and up | changed |
+| Gemini | Neon ($3 / $15), Carbon ($4 / $20) | Helium (Dec 18) | Free is Auto selection. Plus gets Helium, Pro gets Neon, Ultra gets Carbon. Free agent (Dec 14) in four countries | changed |
+| Grok | 4.7 (Sept 21) | 4.7 | The X Subscription (Oct 12): $8, $30, $100, $200. Company now SpaceX Super Intelligence (SpaceXSI) | plans changed |
+| Copilot | not named by Microsoft | same | M365 Pro added at $99.99, monthly only | ladder change |
+| Perplexity | Sonar 2 + guest engines | Sonar 2 | Guest table dated Dec 19. Max-only: GPT-6.3 Astra, Opus, Fable. Computer merged with Search | changed |
+| Muse (Meta) | Muse Wonder (closed, Oct 12) | n/a | Row renamed from Llama. Free app plus $20 and $100 plans. Muse Spark Open and Muse Glimmer 1.5 downloadable | renamed, changed |
+| Kimi | K3.1 Pro (Nov, open) | K3.2 Flash (late Dec) | K2 family retired. Membership prices unchanged | changed |
+| DeepSeek | V4.1-Flash (Dec 14 build) | V4.1-Flash | Same price. V4.1-Pro still not out, V4-Pro still sold on the API | tuned |
+| Qwen | Qwen4-Max (Nov 16, closed) | Qwen3.8 family (open) | Qwen4-35B-A3B open weights in December | changed |
+| GLM (Z.ai) | GLM-5.4 (Dec, open) | GLM-5.3-Flash | Coding plan prices unchanged | changed |
+| Vibe (Mistral) | Mistral Large 4 (Oct, open) | Mistral 5 Flash and Nano (Dec, preview, open) | Max plan added at $74.99 | changed |
+
+Watchlist at this snapshot: NVIDIA Nemotron. Gemini 4 Argon retired from the list (it reached the Gemini app October 13 and newer engines have passed it).
+
+What changed in the file:
+
+- All twelve rows edited. Every row's test drive, ladder, decoder, and token line was rechecked against this quarter's releases.
+- Meta row renamed from Llama to Muse, "best at" changed to "A free errand-runner", and moved from the Coding filter to Everyday. Muse launched September 8, so v4 missed it.
+- Grok row: ladder rebuilt on The X Subscription. Existing SuperGrok plans continue, and the copy says so. Company label changed to SpaceXSI. The separate voice line was dropped because the plan page does not map it.
+- Gemini row: Deep Think and Spark removed because the current plan page no longer lists them.
+- Copilot row: the claim that it routes to the GPT-5.6 family was removed. Microsoft does not say.
+- Vibe row: student price removed (not reconfirmed).
+- Intro engine examples changed from "Astra, Fable, Flash" to "Astra, Opus, Helium".
+- Watchlist, change log, and date stamps updated. Older change log entries kept.
+
+Strength reads used for the copy (independent, Artificial Analysis Intelligence Index, read December 31, each engine at its highest setting): Opus 5.6 65; Fable 5.2 62; GPT-6.3 Astra 61; Gemini Neon and Sonnet 5.6 59; Gemini Carbon and Helium 55; GPT-6.2 Sol 54; Kimi K3.2 Flash 44; K3.1 Pro 43; DeepSeek V4.1 Flash 40; Qwen4 Max 39; GLM-5.4 and Mistral 5 Flash 37; Grok 4.7 and Mistral 5 Nano 34; Mistral Large 4 and GPT-6 Luna 24. The index was rebuilt since v4, so these numbers do not compare with October's. An engine at its highest setting is not always what a free chat gives you.
+
+Not verified this pass (carried or worded around):
+
+- Perplexity blocks automated reading. The guest list, Max-only list, and prices come from search excerpts of its own help center, not the page itself. Sonar 2 is carried from v4.
+- Copilot's consumer engine. "Mostly OpenAI engines" and the badge are carried from earlier versions.
+- Meta's plan prices and weekly allowances come from search excerpts of Meta's help center. Which engine free Muse runs is not stated; Meta says Muse Wonder reaches paid subscribers first. Availability varies by country.
+- Kimi and Z.ai membership prices come from search excerpts of their own pages, which do not load without a browser session. Which engine their free chats run is not stated, so the map no longer says.
+- Which engine Vibe's free plan runs.
+- GPT-6.1 Terra. The pricing table and the release notes disagree on who gets it, so it is left off.
+- Mistral Large 4's price. Mistral's model price list says $0.70 / $2.10 and its pricing FAQ still says $0.50 / $1.50 for "Mistral Large". The map uses the price list.
+- Exact launch day of Kimi K3.2 Flash. The map says December.
+- Whether Qwen Studio's free chat includes Qwen4-Max. Alibaba says it is in Qwen Studio and does not mention limits.
+- Mistral 5 beating Large 4 is Mistral's own claim; the Artificial Analysis scores agree.
+
+Sources (read December 31, 2026):
+
+- OpenAI: chatgpt.com/pricing, ChatGPT release notes, GPT-6.2 and GPT-6.3 Astra announcements, API pricing
+- Anthropic: claude.com/pricing, models overview, changelog
+- Google: gemini.google/subscriptions, one.google.com, aistudio.google.com/docs/pricing, blog.google posts on Carbon, Helium, and the new Gemini agent
+- SpaceXSI: grok.com/pricing, grok.com/news/x-subscription, x.ai/news, developer models page and release notes
+- Microsoft: Microsoft 365 plan comparison
+- Perplexity: help center model list (table dated December 19), by search excerpt
+- Meta: about.fb.com (Muse Wonder, Muse in India, 2026 highlights), help center by search excerpt, huggingface.co/meta-models
+- Moonshot: platform guides for K3.1 Pro and K3.2 Flash, huggingface.co/moonshotai
+- DeepSeek: December 14 release note, API pricing
+- Alibaba: Qwen4-Max press release, Model Studio pricing, huggingface.co/Qwen
+- Z.ai: GLM-5.4 guide, coding plan docs, huggingface.co/zai-org
+- Mistral: mistral.ai/pricing, model price list, Mistral 5 and Large 4 announcements
+- Independent: artificialanalysis.ai
+
+---
+
 ## v4 · October 2, 2026
 
 **Headline: the mid-priced engines caught up to the flagships.**

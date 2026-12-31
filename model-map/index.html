@@ -319,10 +319,10 @@ h1 {
 
     <div class="howto">
       <div><span class="ht-ico">🚗</span><strong>The car</strong> is the product you open. You pick one of these. That is the whole decision.</div>
-      <div><span class="ht-ico">⚙️</span><strong>The engines</strong> are the models inside (Astra, Fable, Flash). They upgrade themselves; you mostly just benefit.</div>
+      <div><span class="ht-ico">⚙️</span><strong>The engines</strong> are the models inside (Astra, Opus, Helium). They upgrade themselves; you mostly just benefit.</div>
       <div><span class="ht-ico">🔑</span><strong>Lease or own:</strong> most cars you lease monthly on their computers. Open models are engines anyone can download and own.</div>
     </div>
-    <span class="asof">Snapshot · Verified October 2, 2026</span>
+    <span class="asof">Snapshot · Verified December 31, 2026</span>
     <div class="strawman" style="color: var(--brand-sage);">Every price, engine name, and plan mapping checked against the companies' own pricing and release pages on the date above. They change monthly; the date stamp is your grain of salt.</div>
   </header>
 
@@ -378,168 +378,171 @@ const FAV = {
   "mistral.ai": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAZlBMVEVHcEzJARnhBAbqOAj/hgP/rwHTAhHHABrEAB36TA//gwP/rgH/rQH7UA/7UA//ggPEAB3FABz/rwH/qALhAgDhBQDFABzEAB37UA//ggThBQD/sAH/hAPgAAD/fwTjBQD/qAL6TA+p1uSXAAAAF3RSTlMA/iQZKzFlMNj+32XaZDBkOOUO/tPWvRzaX7wAAACjSURBVDiN1Y7bDoIwEEQrXWxVVMAbeC3//5PONm2cGF8wvHBeZmdzmq0xs6EtAS8EvaVe3gALFfpmWiEcQrAiEu+L2AoLFuQJeqBljdS+Z6FPZEEZJ9wTUUgzC7thFRk6kOctC90PphXcA+igaZFH5JKFK9BBs0CekKOE4gWyEE+gZ8E13vsFQPgCnFPXvUr1hdAXnvp/QvMlmNp9iJ8irJkFbxmrHyZu/8BmAAAAAElFTkSuQmCC"
 };
 
-// Verified against each company's own pricing and release pages, 2026-10-02.
+// Verified against each company's own pricing and release pages, 2026-12-31.
 // Full source list in the verification brief. Update the date stamp when editing.
 const MODELS = [
   { fav:"chatgpt.com", flag:"\u{1F1FA}\u{1F1F8}", co:"OpenAI", model:"ChatGPT", best:"Doing tasks for you",
     cats:["everyday","writing","coding"], free:true, ladderShort:"$0 \u2192 $100+",
-    honest:"The one your coworkers mean when they say 'the AI.' The flagship engine is still GPT-6 Astra, the one that stopped answering and started doing. Hand it the form, the spreadsheet, the tedious multi-step thing, and it works the job while you refill your coffee. The September news sits right under it: GPT-6.1 Sol does nearly the same work for a fifth of the price, which is OpenAI admitting most errands never needed the V8. Astra still gets about one hands-on task in four wrong, with total confidence. It drives, you approve.",
+    honest:"The one your coworkers mean when they say 'the AI.' OpenAI swapped its top engine again on December 11, and GPT-6.3 Astra can now watch a video and listen to a recording instead of just reading about them. The bigger deal for most of us is Dots, the always-on helpers that used to need the $100 plan and now come with the $20 one. The free seat got better too, since it finally runs a GPT-6 engine. It still gets things wrong with total confidence, so it drives and you approve.",
     ladder:[
-      {amt:"$0", plan:"Free", note:"GPT-5.6 Luna, unlimited text chats. No GPT-6 engines."},
-      {amt:"$8", plan:"Go", note:"Same engine, more messages. May include ads. No GPT-6 engines."},
-      {amt:"$20", plan:"Plus", note:"Adds the GPT-6 engines: Astra for the big jobs, 6.1 Sol and GPT-6 Luna for the everyday ones. The two newer ones show up in Work and Codex first, not the regular chat window."},
-      {amt:"$100+", plan:"Pro", note:"Starts at $100, with three usage tiers. Adds Pro reasoning on Astra, Sol Pro, and Dots, the always-on agents."}
+      {amt:"$0", plan:"Free", note:"GPT-6 Luna, unlimited text chats. Limits on uploads and pictures."},
+      {amt:"$8", plan:"Go", note:"Same engine, more uploads and more room. May include ads."},
+      {amt:"$20", plan:"Plus", note:"Adds GPT-6.3 Astra for the big jobs, GPT-6.2 for everyday chat, and Dots, the always-on helpers."},
+      {amt:"$100+", plan:"Pro", note:"Starts at $100, with three usage tiers. More of everything, plus Skydive, which works your Mac's screen for you."}
     ],
-    verdict:"Stay free until you hit the wall. If the GPT-6 engines are why you are upgrading, that is a $20 Plus decision, not a $100 one.",
+    verdict:"Stay free until you hit the wall. If you want a helper that keeps working after you close the laptop, that is now a $20 decision instead of a $100 one.",
     decoder:[
-      ["GPT-6 Astra","The flagship. Built to finish multi-step jobs: run your computer, fill in forms, build the doc, deck, or spreadsheet, write and fix code. The one to pick when the job is hard and getting it right matters.","Plus and up"],
-      ["GPT-6.1 Sol","New September 29. The sensible sedan: nearly Astra's skill at coding, documents, and computer tasks for a fifth of the price. Lives in Work and Codex so far, not regular chat.","Plus and up"],
-      ["GPT-6 Luna","New September 22. The small, quick GPT-6, for fast jobs at pocket-change prices. Also Work and Codex only for now.","Plus and up"],
-      ["Pro reasoning","Astra with extra thinking time, for the hardest problems.","Pro only"],
-      ["GPT-5.6 Luna","The everyday chat engine. Unlimited text chat, even on Free.","Free and up"],
-      ["GPT-5.6 Sol","July's flagship, still in the picker. Fine for hard questions when you do not need it to drive.","Plus and up"],
-      ["GPT-5.6 Terra","Balanced and cheaper. Lives in Work, Codex, and the API.","Limited on Free, more on Plus"],
-      ["Dots","Not an engine, a chauffeur. An always-on agent that runs on Astra, has its own cloud computer, and keeps working while you are away. Still rolling out.","Pro only"],
-      ["GPT-Realtime-2.1","The voice engine. Listens and talks at the same time.","All plans"]
+      ["GPT-6.3 Astra","The flagship, new December 11. Built to finish multi-step jobs: code, design, documents, analysis. Also takes in video and audio directly. The one to pick when the job is hard and getting it right matters.","Plus and up"],
+      ["GPT-6.2 Sol","The sensible sedan. A tuned version runs the regular chat on paid plans, so most Plus people are driving this one without knowing it.","Plus and up"],
+      ["GPT-6 Luna","The small, quick one. Runs the free chat now.","Free and up"],
+      ["Dots","Not an engine, a chauffeur. An always-on agent that keeps working while you are away.","Plus and up"],
+      ["Skydive","Also not an engine. It points at and clicks things on your Mac screen, new December 14.","Pro only"],
+      ["GPT-Live-1.2","The voice engine, new December 18. Showing it live video takes a paid plan, Plus or higher.","All plans"]
     ],
-    open:false, tokens:"$10 in / $50 out per M (Astra). GPT-6.1 Sol is $2 / $10. GPT-6 Luna is $0.10 / $0.50.", speed:"Fast for chat. Give Astra a real job and it takes minutes, not seconds.",
+    open:false, tokens:"$8 in / $40 out per M (GPT-6.3 Astra). GPT-6.2 Sol is $2 / $10. GPT-6 Luna is $0.10 / $0.50.", speed:"Fast for chat. Give Astra a real job and it takes minutes, not seconds.",
     launch:{label:"Open ChatGPT", url:"https://chatgpt.com"} },
 
   { fav:"claude.ai", flag:"\u{1F1FA}\u{1F1F8}", co:"Anthropic", model:"Claude", best:"Writing, coding, long jobs",
     cats:["writing","coding","everyday"], free:true, ladderShort:"$0 \u2192 $100+",
-    honest:"The careful one. Strong writer, strong coder, will tell you when it is not sure. September swapped two engines under the hood. Opus 5.5 now keeps pace with top-shelf Fable on most work at well under half the per-token price, and Sonnet 5.5 is the new daily driver. The fine print moved too: on the $20 plan, Fable is now pay-as-you-go instead of included.",
+    honest:"The careful one. Strong writer, strong coder, will tell you when it is not sure. Every engine under this hood got replaced since October, and the two that matter most, Opus 5.6 and Sonnet 5.6, landed four days before Christmas. Sonnet 5.6 is the one you get for free, and it scores right alongside engines other companies charge $20 for. Paid plans also picked up Duet, a helper that keeps an eye on things and speaks up without being asked.",
     ladder:[
-      {amt:"$0", plan:"Free", note:"Haiku and Sonnet, daily limits"},
-      {amt:"$20", plan:"Pro", note:"Adds Opus 5.5 and a lot more room. Fable 5.1 costs extra here, billed as you go. $17 a month if you pay yearly."},
-      {amt:"$100+", plan:"Max", note:"$100 or $200 by usage. 5x or 20x the room, and Fable 5.1 is included, up to half your weekly limit."}
+      {amt:"$0", plan:"Free", note:"Sonnet 5.6 and Haiku 5.5, daily limits. Makes docs, slides, and designs too."},
+      {amt:"$20", plan:"Pro", note:"Adds Opus 5.6, Duet, and a lot more room. Fable 5.2 costs extra here, billed as you go. $17 a month if you pay yearly."},
+      {amt:"$100", plan:"Max", note:"5x the room, and Fable 5.2 is included, up to half your weekly limit."},
+      {amt:"$200", plan:"Ultra", note:"The old $200 Max, renamed in October. 10x Pro's weekly room, and no five-hour limit once your account is verified."}
     ],
-    verdict:"Free tier is generous. Pay $20 when the limits start biting. With Opus 5.5 on that plan, most people will never miss Fable.",
+    verdict:"The free tier is the best it has ever been. Pay $20 when the limits start biting, or when you want Opus.",
     decoder:[
-      ["Haiku 4.5","Small and fast, for quick answers.","Free and up"],
-      ["Sonnet 5.5","The daily driver, new September 28. Quicker than Sonnet 5 and finishes the same job in fewer steps. Most people live here.","Free and up"],
-      ["Opus 5.5","The deep one, new September 22. Built for long coding and research jobs, and it keeps up with Fable on most of them.","Pro and up"],
-      ["Fable 5.1","The top end. For the hardest reasoning and for jobs that run for hours, all the way to a finished doc, spreadsheet, or deck.","Max, or pay-as-you-go on Pro"]
+      ["Haiku 5.5","Small and fast, for quick answers. New October 7.","Free and up"],
+      ["Sonnet 5.6","The daily driver, new December 21. Most people live here.","Free and up"],
+      ["Opus 5.6","The deep one, also December 21. Coding, analysis, and design work, and it currently tops the independent scoreboard, ahead of pricier Fable.","Pro and up"],
+      ["Fable 5.2","Still the most expensive. For the hardest reasoning and for jobs that run for hours. Faster and a little cheaper per token than 5.1 was.","Max and Ultra, or pay-as-you-go on Pro"],
+      ["Duet","Not an engine, a partner. Works in the background and brings things to you.","Pro and up"]
     ],
-    open:false, tokens:"$2 in / $10 out per M (Sonnet 5.5). Opus 5.5 is $4 / $20. Fable 5.1 is $10 / $50.", speed:"Fast enough you won't notice",
+    open:false, tokens:"$2 in / $10 out per M (Sonnet 5.6). Opus 5.6 is $4 / $20. Fable 5.2 is $8 / $40.", speed:"Fast enough you won't notice",
     launch:{label:"Open Claude", url:"https://claude.ai"} },
 
   { fav:"gemini.google.com", flag:"\u{1F1FA}\u{1F1F8}", co:"Google", model:"Gemini", best:"Research, long docs",
     cats:["research","everyday"], free:true, ladderShort:"$0 \u2192 $100+",
-    honest:"Lives inside everything Google you already use. Huge memory for long documents. The 3.5 Pro flagship promised since June never arrived. On September 30 Google announced Gemini 4 Argon instead, and so far only security researchers have the keys. In the app, nothing moved.",
+    honest:"Lives inside everything Google you already use. In October I told you nothing had moved, and then Google spent the fall replacing the whole engine lineup and renaming it after the periodic table. Helium is the everyday one, Neon thinks harder, Carbon is for the heavy jobs. The new Gemini agent is the part worth your time: it sorts your calendar, drafts your replies, and calls businesses for you, and it is free.",
     ladder:[
-      {amt:"$0", plan:"Free", note:"3.6 Flash, plus a taste of 3.1 Pro"},
-      {amt:"$4.99", plan:"AI Plus", note:"The cheap seat. More Pro access."},
-      {amt:"$19.99", plan:"AI Pro", note:"4x the Pro engine, 3.8 Flash, Spark, Gmail and Docs tie-ins"},
-      {amt:"$99.99+", plan:"AI Ultra", note:"$99.99 or $199.99 by usage. Deep Think modes."}
+      {amt:"$0", plan:"Free", note:"Google picks the engine for you, and you get Helium when it thinks the question deserves it. The new agent is free in the US and three other countries so far."},
+      {amt:"$4.99", plan:"AI Plus", note:"Helium, about twice the free limits, and 400 GB of storage."},
+      {amt:"$19.99", plan:"AI Pro", note:"Adds Neon, four times the free limits, 5 TB of storage, and YouTube Premium Lite."},
+      {amt:"$99.99+", plan:"AI Ultra", note:"$99.99 or $199.99 by usage. Adds Carbon in the app."}
     ],
-    verdict:"The $4.99 tier is the sneaky value play nobody advertises.",
+    verdict:"The $4.99 tier is still the cheapest way in, but Neon is the engine worth paying for, and it starts at $19.99.",
     decoder:[
-      ["Gemini 3.6 Flash","Fast and free. The default.","All plans"],
-      ["Gemini 3.8 Flash","The newest engine you can actually drive, from September 2. Built for long coding and agent jobs. Slow to start talking, thorough once it does.","AI Pro and Ultra"],
-      ["Gemini 3.7 Flash","The August workhorse, and what Spark (Google's 24/7 agent) runs on.","AI Pro and Ultra"],
-      ["Gemini 3.1 Pro","Stronger reasoning. Even Free gets a taste. Still the top engine in the app while Gemini 4 Argon waits in the garage.","More on paid plans"],
-      ["Deep Think","The heavy research mode.","Ultra only"]
+      ["Gemini Helium","Quick and cheap, for everyday help. New December 18, replacing a one-month-old engine called Hydrogen.","Auto on Free, AI Plus and up"],
+      ["Gemini Neon","The deeper thinker. On the independent scoreboard it actually beats Carbon, which sits on the pricier plan.","AI Pro and Ultra"],
+      ["Gemini Carbon","Built for coding and long, complicated work. AI Pro gets a taste of it in Google Search.","Ultra"],
+      ["Gemini agent","Not an engine, a helper. Runs errands across Gmail, Calendar, and the web in one long conversation. New December 14.","Free, in four countries so far"]
     ],
-    open:false, tokens:"$2 in / $12 out per M (3.1 Pro). 3.8 Flash is $0.75 / $3.75 through Dec 31.", speed:"Fast enough you won't notice",
+    open:false, tokens:"$3 in / $15 out per M (Neon). Helium is $1.50 / $7.50. Carbon is $4 / $20.", speed:"Fast enough you won't notice",
     launch:{label:"Open Gemini", url:"https://gemini.google.com"} },
 
-  { fav:"grok.com", flag:"\u{1F1FA}\u{1F1F8}", co:"SpaceXAI", model:"Grok", best:"News, current events",
-    cats:["everyday","research"], free:true, ladderShort:"$0 \u2192 $100+", darkLogo:true,
-    honest:"Wired into X, so it knows what happened an hour ago. Comes with attitude, for better or worse. Grok 4.7 finally shipped on September 21, but it went to the workshop first: it runs Grok Build and the developer API, while the chat window still says 4.6.",
+  { fav:"grok.com", flag:"\u{1F1FA}\u{1F1F8}", co:"SpaceXSI", model:"Grok", best:"News, current events",
+    cats:["everyday","research"], free:true, ladderShort:"$0 \u2192 $200", darkLogo:true,
+    honest:"Wired into X, so it knows what happened an hour ago. Comes with attitude, for better or worse. The engine has not changed since September, and everybody else sped past it. What did change is the bill: since October, Grok, the X checkmark, and a coding tool called Cursor all come in one subscription. The company changed its name again too, this time to SpaceX Super Intelligence.",
     ladder:[
-      {amt:"$0", plan:"Free", note:"Free to start, weekly limits"},
-      {amt:"$30", plan:"SuperGrok", note:"Full engines, 5x longer chats, and Grok Bot, a helper with its own computer. A cheaper Lite tier sits below this one."},
-      {amt:"$100", plan:"SuperGrok Plus", note:"Much higher usage, priority access. A Heavy tier sits above it for people who never log off."}
+      {amt:"$0", plan:"Free", note:"Limited daily chat"},
+      {amt:"$8", plan:"Plus", note:"More Grok, plus the X checkmark and fewer ads"},
+      {amt:"$30", plan:"Premium", note:"The one most people mean. Newest engines, video, and Grok Bot, a helper with its own computer. Replaces SuperGrok for new customers."},
+      {amt:"$100+", plan:"Super, Ultra", note:"$100 or $200 by usage"}
     ],
-    verdict:"Only worth paying for if breaking news is your thing.",
+    verdict:"Only worth paying for if breaking news is your thing. If you already pay for SuperGrok, you can keep it, but compare the two first.",
     decoder:[
-      ["Grok 4.7","The new flagship, September 21. Works longer on hard coding and office jobs and checks its own homework. In Grok Build and the API so far.","Grok Build and API"],
-      ["Grok 4.6","What the chat window runs today. Strong on coding and agent work.","SuperGrok and up"],
-      ["Grok Bot","Not an engine, a helper. Signs into your tools, runs the errand, and comes back with it finished.","SuperGrok and up"],
-      ["Grok Voice","Realtime voice mode, on every plan.","Free and up"],
-      ["Imagine","Image and video generation.","SuperGrok and up"]
+      ["Grok 4.7","Still the flagship, from September 21. Chat, code, everything.","Newest engines start at Premium"],
+      ["Grok Bot","Not an engine, a helper. Signs into your tools, runs the errand, and comes back with it finished.","Premium and up"],
+      ["Imagine","Pictures on every plan, with limits on Free. Video starts at Premium.","Free and up"]
     ],
-    open:false, tokens:"$2 in / $6 out per M (Grok 4.7, same as 4.6)", speed:"Fast",
+    open:false, tokens:"$2 in / $6 out per M (Grok 4.7)", speed:"Fast",
     launch:{label:"Open Grok", url:"https://grok.com"} },
 
   { fav:"copilot.microsoft.com", flag:"\u{1F1FA}\u{1F1F8}", co:"Microsoft", model:"Copilot", best:"Office, Windows",
-    cats:["everyday","writing"], free:true, ladderShort:"$0 \u2192 $19.99", badge:"ChatGPT in a trench coat",
-    honest:"OpenAI engines wearing a Microsoft badge, bolted into Word, Excel, and Windows itself.",
+    cats:["everyday","writing"], free:true, ladderShort:"$0 \u2192 $99.99", badge:"ChatGPT in a trench coat",
+    honest:"Mostly OpenAI engines wearing a Microsoft badge, bolted into Word, Excel, and Windows itself. Microsoft does not say which engine you are getting on the personal plans, so do not expect a straight answer from the dashboard.",
     ladder:[
       {amt:"$0", plan:"Free", note:"Solid daily assistant"},
-      {amt:"$9.99", plan:"M365 Personal", note:"Copilot bundled with Office, lower limits"},
-      {amt:"$19.99", plan:"M365 Premium", note:"Highest Copilot limits. Replaced Copilot Pro."}
+      {amt:"$9.99", plan:"M365 Personal", note:"Copilot bundled with Office, lower limits. Family is $12.99."},
+      {amt:"$19.99", plan:"M365 Premium", note:"Higher Copilot limits"},
+      {amt:"$99.99", plan:"M365 Pro", note:"New. The highest limits, sold month to month only."}
     ],
-    verdict:"If your life is in Office already, this is the lowest-friction door into AI.",
+    verdict:"If your life is in Office already, this is the lowest-friction door into AI. Almost nobody reading this needs the $99.99 one.",
     decoder:[
-      ["(no picker)","You choose modes (Quick, Think Deeper, Smart), and Microsoft routes you to a GPT-5.6-family engine automatically. GPT-6 Astra is in the business Copilot (Cowork, Studio) so far, not this one.","All plans"]
+      ["(no picker)","Microsoft picks the engine for you and only says the models are 'selected by Microsoft.'","All plans"]
     ],
     open:false, tokens:"Not sold per token to consumers", speed:"Fast enough you won't notice",
     launch:{label:"Open Copilot", url:"https://copilot.microsoft.com"} },
 
   { fav:"perplexity.ai", flag:"\u{1F1FA}\u{1F1F8}", co:"Perplexity", model:"Perplexity", best:"Search with sources",
     cats:["research"], free:true, ladderShort:"$0 \u2192 $200", badge:"The buffet",
-    honest:"One $20 subscription, engines from seven companies. Less a chatbot, more a search engine that shows its homework.",
+    honest:"One $20 subscription, engines from seven companies. Less a chatbot, more a search engine that shows its homework. In October I complained that the guest engines were a model year behind. They caught up.",
     ladder:[
-      {amt:"$0", plan:"Free", note:"Sonar engine, capped searches"},
-      {amt:"$20", plan:"Pro", note:"Pick GPT, Claude, Gemini, Grok, Kimi, GLM, or Nemotron"},
-      {amt:"$200", plan:"Max", note:"Adds Sol and Opus 5, plus Model Council: several engines answer at once"}
+      {amt:"$0", plan:"Free", note:"Perplexity's own engine, capped searches"},
+      {amt:"$20", plan:"Pro", note:"Pick from GPT, Claude, Gemini, Grok, Kimi, GLM, or Nemotron"},
+      {amt:"$200", plan:"Max", note:"Adds the top shelf (GPT-6.3 Astra, Claude Opus and Fable), plus Model Council: several engines answer at once"}
     ],
-    verdict:"The sleeper move: one sub gets you engines from seven different companies, including both new flagships.",
+    verdict:"The sleeper move: $20 gets you Gemini Neon and Claude Sonnet 5.6 in the same place, with receipts.",
     decoder:[
       ["Sonar 2","Perplexity's own search engine.","Free and up"],
-      ["The guest engines","GPT-5.6 Terra, Claude Sonnet 5, Gemini 3.7 Flash, Grok 4.6, Kimi K3, GLM 5.3, Nemotron 3 Ultra, pickable per question. Max adds GPT-5.6 Sol and Claude Opus 5. The guest list has not caught up to September's releases yet, so some guests are a model year behind their home cars.","Pro and up"],
-      ["Computer mode","The long-job agent. Runs GPT-6 Astra or Claude Fable 5.1, on credits.","Pro and up"]
+      ["The guest engines","GPT-6.2 Sol, Claude Sonnet 5.6, Gemini Neon and Helium, Grok 4.7, Kimi K3, GLM 5.3, and Nemotron 3.5 Super, pickable per question.","Pro and up"],
+      ["The top shelf","GPT-6.3 Astra, Claude Opus 5.6, and Claude Fable 5.2.","Max only"],
+      ["Computer","The long-job agent, now folded in with regular search. Pro gets a weekly allowance, Max gets monthly credits.","Pro and up"]
     ],
     open:false, tokens:"Not really a per-token product", speed:"Fast",
     launch:{label:"Open Perplexity", url:"https://perplexity.ai"} },
 
-  { fav:"llama.com", flag:"\u{1F1FA}\u{1F1F8}", co:"Meta", model:"Llama", best:"Run it yourself",
-    cats:["coding","open"], free:true, ladderShort:"Free (download)", darkLogo:true,
-    honest:"The one you can actually download and own, if you're the type who rebuilt carburetors.",
+  { fav:"llama.com", flag:"\u{1F1FA}\u{1F1F8}", co:"Meta", model:"Muse", best:"A free errand-runner",
+    cats:["everyday","open"], free:true, ladderShort:"$0 \u2192 $100", darkLogo:true,
+    honest:"This row used to say Llama, the engine you downloaded if you were the type who rebuilt carburetors. Meta has moved on to Muse, and Muse is an actual app: a personal assistant that books, buys, emails, and makes phone calls for you, and it will do it from inside WhatsApp. It asks before it spends your money. You are still handing Meta your errands, though, so read the settings page before you hand over the keys.",
     ladder:[
-      {amt:"$0", plan:"Download", note:"Yours forever, runs on your machine"}
+      {amt:"$0", plan:"Free", note:"The full assistant with a usage limit that refreshes"},
+      {amt:"$20", plan:"Power", note:"A lot more weekly room"},
+      {amt:"$100", plan:"Maximum", note:"Six times the weekly room of Power"},
+      {amt:"$0", plan:"Download", note:"Two of the engines are free to own"}
     ],
-    verdict:"Free means free. The cost is your time and a decent computer.",
+    verdict:"A capable free helper from a company that sells ads. Turn off the training setting first, then decide.",
     decoder:[
-      ["Llama 4 Scout","The smaller one. Runs on serious home hardware.","Download"],
-      ["Llama 4 Maverick","The big one. Needs a rented server.","Download"],
-      ["Muse Spark 1.3","Meta's newest engine, September 2. What Meta AI runs on in Instagram and WhatsApp. API only, NOT downloadable.","Developers, closed"]
+      ["Muse Wonder","Meta's top engine, from October. Rent only, and headed for the app's paid plans first.","Developers, then paid plans"],
+      ["Muse Spark Open","The big one you can own. Needs a rented server.","Download"],
+      ["Muse Glimmer 1.5","The small one, new in December. The pick if you want to run something at home on serious hardware.","Download"],
+      ["Llama 4","The old line. Still downloadable, no longer the main event.","Download"]
     ],
-    open:true, tokens:"Varies by host", speed:"Depends on your hardware",
-    launch:{label:"Meta's AI page", url:"https://developer.meta.com/ai/"},
-    download:{label:"Hugging Face", url:"https://huggingface.co/meta-llama"} },
+    open:true, tokens:"Varies by host", speed:"Depends on the errand",
+    launch:{label:"Open Muse", url:"https://muse.ai"},
+    download:{label:"Hugging Face", url:"https://huggingface.co/meta-models"} },
 
   { fav:"kimi.com", flag:"\u{1F1E8}\u{1F1F3}", co:"Moonshot", model:"Kimi", best:"Cheap power at volume",
-    cats:["coding","open"], free:true, ladderShort:"$0 → $19+",
-    honest:"Top three among open models, priced well under the US flagships. Cheaper to run or strategically underpriced? Nobody outside the company knows.",
+    cats:["coding","open"], free:true, ladderShort:"$0 \u2192 $19+",
+    honest:"Near the top of the open models, priced well under the US flagships. Cheaper to run or strategically underpriced? Nobody outside the company knows. The whole K2 family went to the junkyard this quarter, and the newest arrival, K3.2 Flash, is the cheap one.",
     ladder:[
       {amt:"$0", plan:"Web chat", note:"Chat free at kimi.com"},
       {amt:"$19", plan:"Plus", note:"More agent credits, Deep Research, documents and slides. $15 a month if you pay yearly."},
-      {amt:"$39+", plan:"Pro, Max, Ultra", note:"$39, $99, or $199 by usage. More agent credits at every step."},
-      {amt:"$0.95", plan:"API", note:"K2.6 per-million in, $4 out. K3 costs more."}
+      {amt:"$39+", plan:"Pro, Max, Ultra", note:"$39, $99, or $199 by usage. Adds the faster K3.1 Pro."},
+      {amt:"$0.30", plan:"API", note:"K3.2 Flash per-million in, $1.20 out. K3.1 Pro costs more."}
     ],
     verdict:"The price gap is the story here. Read the article for why.",
     decoder:[
-      ["K3","The flagship. 1M-token context, built for agents.","Free and up"],
-      ["K2.7-Code","The coding specialist.","API and download"],
-      ["K2.6","The cheap general-purpose workhorse.","Free and up"]
+      ["K3.1 Pro","The flagship, from November. Handles very long documents, built for planning and hard coding jobs.","API and download"],
+      ["K3.2 Flash","The quick, cheap one, new in December. Reads images and video.","API"],
+      ["K3","The previous flagship, still around.","API and download"]
     ],
-    open:true, tokens:"$0.95 in / $4 out per M (K2.6), $3 / $15 (K3)", speed:"Slower, reasons more",
+    open:true, tokens:"$0.30 in / $1.20 out per M (K3.2 Flash), $2 / $10 (K3.1 Pro)", speed:"Flash is quick. K3.1 Pro reasons more and takes longer.",
     launch:{label:"Open Kimi", url:"https://kimi.com"},
     download:{label:"Hugging Face", url:"https://huggingface.co/moonshotai"} },
 
   { fav:"deepseek.com", flag:"\u{1F1E8}\u{1F1F3}", co:"DeepSeek", model:"DeepSeek", best:"Math, cheap reasoning",
     cats:["coding","research","open"], free:true, ladderShort:"$0 / cheap API",
-    honest:"The one that spooked Wall Street in '25. Startlingly good at reasoning for the price. On September 10 its new small engine, V4.1-Flash, out-drove the big V4-Pro, so DeepSeek is retiring the Pro and cutting prices again.",
+    honest:"The one that spooked Wall Street in '25. Startlingly good at reasoning for the price. It keeps tuning the same small engine, V4.1-Flash, and the December 14 version is noticeably better at working a computer. The price did not budge.",
     ladder:[
-      {amt:"$0", plan:"Web chat", note:"Free at chat.deepseek.com"},
+      {amt:"$0", plan:"Web chat", note:"Free at chat.deepseek.com, runs V4.1-Flash"},
       {amt:"pennies", plan:"API", note:"V4.1-Flash from $0.15 in / $0.60 out per million off-peak. Double at peak hours."}
     ],
     verdict:"Free, capable, and Chinese-run. Weigh all three words equally.",
     decoder:[
-      ["V4.1-Flash","The whole lineup right now, new September 10. Quick, absurdly cheap, reads images, and it beat the old Pro on DeepSeek's own tests.","API and download"],
-      ["V4-Pro","The old big reasoner, on its way out. Its requests get handed to V4.1-Flash until a V4.1-Pro arrives.","Being retired"]
+      ["V4.1-Flash","The one you get everywhere: website, app, and API. Quick, absurdly cheap, reads images. Latest tune-up December 14.","Free and up / Download"],
+      ["V4-Pro","The old big reasoner. Still for sale to developers while everyone waits on a V4.1-Pro.","API and download"]
     ],
     open:true, tokens:"$0.15\u2013$0.30 in / $0.60\u2013$1.20 out per M (V4.1-Flash, off-peak to peak)", speed:"Fast",
     launch:{label:"Open DeepSeek", url:"https://chat.deepseek.com"},
@@ -547,52 +550,54 @@ const MODELS = [
 
   { fav:"qwen.ai", flag:"\u{1F1E8}\u{1F1F3}", co:"Alibaba", model:"Qwen", best:"Tinkerers, translation",
     cats:["open","coding"], free:true, ladderShort:"$0 / download", darkLogo:true,
-    honest:"Comes in every size from phone-sized to data-center-sized. The hobbyist favorite.",
+    honest:"Comes in every size from phone-sized to data-center-sized. The hobbyist favorite. The new flagship, Qwen4-Max, is not one you can download, which is a step back after they gave away the last one.",
     ladder:[
       {amt:"$0", plan:"Web chat", note:"Free in Qwen Studio"},
-      {amt:"$0", plan:"Download", note:"The open Qwen3.8 family, every size"}
+      {amt:"$0", plan:"Download", note:"The first small Qwen4, plus the whole Qwen3.8 family"}
     ],
-    verdict:"If you want to experiment on your own machine, start here or with Llama.",
+    verdict:"If you want to experiment on your own machine, start here or with Meta's Muse Glimmer.",
     decoder:[
-      ["Qwen3.8 family","Open weights, 27B up to a 2.4T flagship. Pick your size.","Download"],
-      ["Qwen3.8-Max","The flagship. Now open-weight too, a first for Max-class.","Studio and API"]
+      ["Qwen4-Max","The flagship, new November 16. Reads images, handles very long documents. Rent only so far.","Studio and API"],
+      ["Qwen4-35B","The first Qwen4 you can own, new in December. Sized for a serious home computer.","Download"],
+      ["Qwen3.8 family","Last season's lineup, 27B up to a 2.4T flagship. All open.","Download"]
     ],
-    open:true, tokens:"Varies by host", speed:"Depends on size",
+    open:true, tokens:"$1.50 in / $4.50 out per M (Qwen4-Max). The rest vary by host.", speed:"Depends on size",
     launch:{label:"Open Qwen Studio", url:"https://chat.qwen.ai"},
     download:{label:"Hugging Face", url:"https://huggingface.co/Qwen"} },
 
   { fav:"z.ai", flag:"\u{1F1E8}\u{1F1F3}", co:"Z.ai", model:"GLM", best:"Coding on a budget",
     cats:["coding","open"], free:true, ladderShort:"$0 \u2192 $18+", darkLogo:true,
-    honest:"The one that keeps turning up inside other people's products. Frontier-grade at coding, priced like a hobby, and the weights are free to download.",
+    honest:"The one that keeps turning up inside other people's products. Strong at coding, priced like a hobby, and the weights are free to download. The new flagship, GLM-5.4, can see pictures and video now. By the company's own admission it also overthinks, which makes it the most relatable engine on this page.",
     ladder:[
-      {amt:"$0", plan:"Web chat", note:"Free at chat.z.ai, runs GLM-5.3-Flash"},
-      {amt:"$18", plan:"Coding Lite", note:"For coding tools. $12.60/mo billed yearly."},
+      {amt:"$0", plan:"Web chat", note:"Free at chat.z.ai"},
+      {amt:"$18", plan:"Coding Lite", note:"For coding tools, GLM-5.4 included. $12.60/mo billed yearly."},
       {amt:"$80+", plan:"Coding Pro / Max", note:"$80 or $168 by usage"}
     ],
     verdict:"You may already be using it without knowing. It is a pickable engine inside Perplexity, and Mistral serves it too.",
     decoder:[
-      ["GLM-5.3","The flagship, built for coding and agents.","Free and up / Download"],
-      ["GLM-5.3-Flash","The fast cheap one. Powers the free chat.","Free and up / Download"],
-      ["GLM-5.2","The previous flagship, 1M-token context.","API and download"]
+      ["GLM-5.4","The flagship, new in December. Built for coding and agents, 1M-token context.","Coding plans, API, download"],
+      ["GLM-5.3-Flash","The fast cheap one.","Coding plans, API, download"],
+      ["GLM-5.3","The previous flagship, and the one Perplexity offers.","Coding plans, API, download"]
     ],
-    open:true, tokens:"$1.40 in / $4.40 out per M (GLM-5.3)", speed:"Fast",
+    open:true, tokens:"$1.40 in / $4.40 out per M (GLM-5.4). GLM-5.3-Flash is $0.15 / $0.50.", speed:"Fast",
     launch:{label:"Open Z.ai chat", url:"https://chat.z.ai"},
     download:{label:"Hugging Face", url:"https://huggingface.co/zai-org"} },
 
   { fav:"mistral.ai", flag:"\u{1F1EB}\u{1F1F7}", co:"Mistral", model:"Vibe", best:"Europe's answer",
-    cats:["everyday","open"], free:true, ladderShort:"$0 \u2192 $14.99",
-    honest:"The European option, if where your data lives matters to you. Renamed from Le Chat in 2026.",
+    cats:["everyday","open"], free:true, ladderShort:"$0 \u2192 $74.99",
+    honest:"The European option, if where your data lives matters to you. They shipped a giant new flagship in October and nicknamed it Le Chonk, then in December built two smaller ones with NVIDIA that already beat it. Those are called the NemoChonks. I did not make that up, and I have never liked a company more.",
     ladder:[
       {amt:"$0", plan:"Free", note:"Full assistant, fair limits"},
-      {amt:"$14.99", plan:"Pro", note:"Higher limits, newest engines. Students $5.99."}
+      {amt:"$14.99", plan:"Pro", note:"Higher limits, plus the new Mistral 5 engines"},
+      {amt:"$74.99", plan:"Max", note:"New. Same engines, five times the room."}
     ],
     verdict:"The privacy-minded pick. EU rules apply to your chats.",
     decoder:[
-      ["Mistral Large 3","The open flagship. Yes, their BIG one is downloadable.","Free and up / Download"],
-      ["Mistral Small 4","Light and open, Apache 2.0.","Download"],
-      ["Medium 3.5","Their recommended all-rounder. Now open-weight too.","Free and up / Download"]
+      ["Mistral 5 Flash","The smarter NemoChonk, in preview since December. Close to the best open engines at a much smaller size.","Pro and up / Download"],
+      ["Mistral 5 Nano","The little NemoChonk. Quicker and cheaper, same preview.","Pro and up / Download"],
+      ["Mistral Large 4","Le Chonk, from October. Yes, their BIG one is downloadable.","API and download"]
     ],
-    open:true, tokens:"$0.50 in / $1.50 out per M (Large 3)", speed:"Very fast",
+    open:true, tokens:"$0.21 in / $0.60 out per M (Mistral 5 Flash). Large 4 is $0.70 / $2.10.", speed:"Very fast",
     launch:{label:"Open Vibe", url:"https://chat.mistral.ai"},
     download:{label:"Hugging Face", url:"https://huggingface.co/mistralai"} }
 ];
@@ -604,13 +609,9 @@ const MODELS = [
 // ---------------------------------------------------------------------------
 const WATCHLIST = [
   { name:"NVIDIA \u00b7 Nemotron", flag:"\u{1F1FA}\u{1F1F8}",
-    why:"The chip company builds open models too. Nemotron shows up as a pickable engine inside Perplexity, and the smaller Nano weights are downloadable.",
-    status:"Engine only. Nemotron 3 Ultra is in Perplexity's picker now, but there is still no app of its own, so no row.",
-    url:"https://huggingface.co/nvidia" },
-  { name:"Google · Gemini 4 Argon", flag:"\u{1F1FA}\u{1F1F8}",
-    why:"Google's next flagship, announced September 30. Built for long coding jobs, legal and finance work, and finding security holes before the bad guys do.",
-    status:"Announced, not drivable. Only vetted security researchers have it, and there is no date for the Gemini app. It joins the Gemini row the day a normal person can open it.",
-    url:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" }
+    why:"The chip company builds open models too. Nemotron 3.5 is a pickable engine inside Perplexity, the weights are downloadable, and NVIDIA's team helped Mistral build its new NemoChonk engines.",
+    status:"Engine only. Still no app of its own, so no row.",
+    url:"https://huggingface.co/nvidia" }
 ];
 
 // ---------------------------------------------------------------------------
@@ -618,6 +619,18 @@ const WATCHLIST = [
 // Keep to the changes a reader would actually feel. Two entries is plenty.
 // ---------------------------------------------------------------------------
 const CHANGELOG = [
+  { date:"December 31, 2026", since:"since the October 2 snapshot", items:[
+    "<strong>The always-on helper stopped being a luxury item.</strong> In October you needed ChatGPT's $100 plan to get one. Now Dots comes with the $20 plan, Claude has Duet on its $20 plan, and Google and Meta give theirs away. If you try one new thing in January, make it one of these, and give it a small errand before you give it your inbox.",
+    "<strong>The free seats got good.</strong> ChatGPT's free chat finally runs a GPT-6 engine (Luna, since October 7). Claude's free tier got Sonnet 5.6 on December 21. If you are paying out of habit, go back to free for a week and see whether you notice.",
+    "<strong>ChatGPT's flagship is now GPT-6.3 Astra,</strong> since December 11. It can watch video and listen to audio directly, and it costs developers less than the original Astra did. Plus and up.",
+    "<strong>Claude replaced every engine it has.</strong> Opus 5.6 and Sonnet 5.6 (December 21) are the two you will feel. The $200 plan is now called Ultra. Fable is still extra on the $20 plan.",
+    "<strong>Google finally moved.</strong> Gemini 4 Argon came off the watchlist and into the app in October, and was passed almost immediately. The names to know now are Helium for everyday, Neon for harder thinking ($19.99 and up), and Carbon for heavy lifting (Ultra).",
+    "<strong>Meta's row changed names.</strong> Llama is out and Muse is in, because Muse is an app you can open and use: free, with $20 and $100 plans. It launched in September and this map was late to it.",
+    "<strong>Grok's price list got rebuilt.</strong> Grok and X Premium are one subscription now: $8, $30, $100, or $200. If you already have SuperGrok, you can keep it. The engine is still September's 4.7.",
+    "<strong>The open engines had a busy fall.</strong> New flagships from Kimi (K3.1 Pro), GLM (5.4), and Mistral, all downloadable. Qwen went the other way and kept its new flagship to itself.",
+    "<strong>New top shelves.</strong> Microsoft added a $99.99 plan and Mistral added one at $74.99. You almost certainly do not need either.",
+    "<strong>The scoreboard.</strong> On Artificial Analysis's independent index, Claude Opus 5.6 is on top, followed by Claude Fable 5.2 and GPT-6.3 Astra. Gemini Neon and Claude Sonnet 5.6 are tied right behind them, and one of those two is free."
+  ]},
   { date:"October 2, 2026", since:"since the September 10 snapshot", items:[
     "<strong>The mid-priced engines caught up to the flagships.</strong> That is the story of this update. Three companies shipped a cheaper engine that does most of what their expensive one does. If you have been paying for the top tier out of habit, this is the month to check.",
     "<strong>Claude swapped two engines.</strong> Opus 5.5 (September 22) keeps pace with Fable 5.1 on most work at $4 in / $20 out per million, against Fable's $10 / $50. Sonnet 5.5 (September 28) is the new daily driver, same price as before and quicker. One thing to watch: on the $20 Pro plan, Fable is now pay-as-you-go. It is included only on Max.",
